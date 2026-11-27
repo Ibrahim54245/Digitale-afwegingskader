@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffdf5">
+    <meta
+      name="description"
+      content="Een praktisch afwegingskader om mogelijke kennisveiligheidsrisico's bij internationale samenwerking te bespreken."
+    >
+    <title>Afwegingskader kennisveiligheid</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fffdf5;
+        --ink: #1e211c;
+        --muted: #65675e;
+        --yellow: #f6c900;
+        --yellow-light: #fff3c9;
+        --peach: #f8c1a4;
+        --teal: #c5e8e1;
+        --line: #ded8c8;
+        --blue: #315f8a;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", Arial, sans-serif;
+        font-family: var(--serif);
+        color: var(--ink);
+        background: var(--paper);
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(ellipse at 90% 4%, rgba(246, 201, 0, .1), transparent 25rem),
+          var(--paper);
+        line-height: 1.6;
+      }
+
+      a { color: var(--blue); text-decoration-thickness: .08em; text-underline-offset: .15em; }
+      a:hover { color: #173c60; }
+      a:focus-visible, button:focus-visible, input:focus-visible + label {
+        outline: 3px solid #315f8a;
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: .5rem;
+        left: .5rem;
+        padding: .6rem 1rem;
+        transform: translateY(-150%);
+        background: white;
+        color: var(--ink);
+      }
+      .skip-link:focus { transform: translateY(0); }
+
+      .topbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 253, 245, .95);
+        backdrop-filter: blur(12px);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        width: min(1120px, calc(100% - 3rem));
+        min-height: 66px;
+        margin: auto;
+      }
+      .brand {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: .88rem;
+        font-weight: 750;
+        letter-spacing: -.02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .brand-mark {
+        display: inline-grid;
+        width: 1.7rem;
+        height: 1.7rem;
+        margin-right: .55rem;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow);
+        font-size: .8rem;
+      }
+      nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+      nav a {
+        padding: .45rem .65rem;
+        border-radius: 999px;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: .78rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      nav a:hover { background: var(--yellow-light); color: var(--ink); }
+
+      main { width: min(1000px, calc(100% - 3rem)); margin: auto; }
+      .hero { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; }
+      .eyebrow {
+        margin: 0 0 .65rem;
+        color: #765d00;
+        font-family: var(--sans);
+        font-size: .76rem;
+        font-weight: 750;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        max-width: 780px;
+        margin-bottom: 1rem;
+        font-size: clamp(2.6rem, 7vw, 5rem);
+        font-weight: 500;
+        letter-spacing: -.055em;
+        line-height: 1.03;
+      }
+      .hero-lede { max-width: 680px; color: #484a42; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(240px, .8fr);
+        gap: 1.25rem;
+        margin: 1rem 0 3.75rem;
+      }
+      .intro-copy, .progress-card {
+        padding: clamp(1.3rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+      .intro-copy { background: var(--yellow-light); }
+      .intro-copy p:last-child { margin-bottom: 0; }
+      .intro-copy strong { font-weight: 700; }
+      .progress-card { display: flex; flex-direction: column; justify-content: center; background: white; }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: .65rem;
+        font-family: var(--sans);
+        font-size: .84rem;
+        font-weight: 700;
+      }
+      progress { width: 100%; height: .65rem; accent-color: #967500; }
+      .progress-note { margin: .55rem 0 0; color: var(--muted); font-family: var(--sans); font-size: .75rem; }
+      .reset-button {
+        align-self: flex-start;
+        margin-top: 1rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--blue);
+        cursor: pointer;
+        font: 650 .8rem var(--sans);
+        text-decoration: underline;
+        text-underline-offset: .15em;
+      }
+
+      .section { margin: 0 0 4.5rem; }
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        gap: .9rem;
+        margin-bottom: 1.5rem;
+        padding: .85rem 1.2rem;
+        border: 1px solid #d6b000;
+        background: var(--yellow);
+      }
+      .section-number { color: #4a3c00; font-family: var(--sans); font-size: .75rem; font-weight: 800; }
+      h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 500; letter-spacing: -.025em; }
+
+      .question-list { display: grid; gap: .8rem; }
+      .question {
+        display: grid;
+        grid-template-columns: minmax(210px, .85fr) minmax(0, 1.5fr);
+        border: 1px solid var(--line);
+        background: white;
+      }
+      .question-prompt { display: flex; align-items: flex-start; gap: .85rem; padding: 1.25rem; background: #fff9e8; }
+      .question-id {
+        flex: 0 0 auto;
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        border: 1px solid #d5c7a6;
+        border-radius: 50%;
+        background: var(--paper);
+        font-family: var(--sans);
+        font-size: .77rem;
+        font-weight: 800;
+      }
+      .question-prompt p { margin: .05rem 0 0; font-size: 1.03rem; line-height: 1.45; }
+      .question-info { padding: 1.25rem 1.4rem; }
+      .question-info p:last-child { margin-bottom: 0; }
+      .question-info ul { margin: .4rem 0; padding-left: 1.2rem; }
+      .question-info li + li { margin-top: .35rem; }
+      .question-info.peach { background: #fff2e9; }
+      .question-info.teal { background: #eef9f5; }
+      .info-title {
+        margin: 0 0 .6rem;
+        padding-bottom: .55rem;
+        border-bottom: 1px dotted #b8a993;
+        font-family: var(--sans);
+        font-size: .9rem;
+        font-weight: 750;
+      }
+      .question-info details { margin-top: .75rem; }
+      .question-info summary { color: var(--blue); cursor: pointer; font-family: var(--sans); font-size: .82rem; font-weight: 700; }
+      .question-info details p { margin: .55rem 0 0; font-size: .91rem; }
+
+      .review {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .7rem 1.25rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: .77rem;
+      }
+      .review input { width: 1rem; height: 1rem; accent-color: #765d00; }
+      .review label { cursor: pointer; }
+
+      .closing {
+        margin: 0 0 5rem;
+        padding: clamp(1.4rem, 4vw, 2.3rem);
+        border: 1px solid #9dcfc5;
+        background: var(--teal);
+      }
+      .closing h2 { margin-bottom: .5rem; }
+      .closing p:last-child { margin: 0; }
+      footer {
+        padding: 1.4rem 0 2.4rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: .77rem;
+      }
+      footer p { margin: 0; }
+
+      @media (max-width: 700px) {
+        .topbar-inner { width: min(100% - 2rem, 1000px); align-items: flex-start; flex-direction: column; gap: .15rem; padding: .65rem 0; }
+        nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .15rem; }
+        nav a { flex: 0 0 auto; padding-inline: .55rem; }
+        main { width: min(100% - 2rem, 1000px); }
+        .hero { padding-top: 3rem; }
+        .intro { grid-template-columns: 1fr; margin-bottom: 3rem; }
+        .question { grid-template-columns: 1fr; }
+        .question-prompt { padding-bottom: 1rem; }
+        .question-info { padding: 1rem 1.25rem 1.25rem; }
+        .section { margin-bottom: 3.25rem; }
+      }
+
+      @media print {
+        :root { background: white; scroll-behavior: auto; }
+        body { background: white; }
+        .topbar, .progress-card, .review, .skip-link { display: none; }
+        main { width: 100%; }
+        .hero { padding: 0 0 1.5rem; }
+        .intro { grid-template-columns: 1fr; margin-bottom: 2rem; }
+        .section { margin-bottom: 2rem; break-inside: avoid; }
+        .question { break-inside: avoid; }
+        .closing { margin-bottom: 1rem; }
+        a { color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">U</span>Knowledge Security</a>
+        <nav aria-label="Onderdelen van het afwegingskader">
+          <a href="#affiliaties">1 · Affiliaties</a>
+          <a href="#onderzoek">2 · Onderzoek</a>
+          <a href="#financiering">3 · Financiering</a>
+          <a href="#kernwaarden">4 · Kernwaarden</a>
+          <a href="#overige-risicos">5 · Overige risico's</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inhoud">
+      <header class="hero" id="top">
+        <p class="eyebrow">Knowledge Security · Universiteit Utrecht</p>
+        <h1>Afwegingskader kennisveiligheid</h1>
+        <p class="hero-lede">Een praktisch hulpmiddel om mogelijke risico's bij internationale samenwerking in beeld te brengen en zorgvuldig te bespreken.</p>
+      </header>
+
+      <section class="intro" aria-label="Over dit afwegingskader">
+        <div class="intro-copy">
+          <p>Waar moet je rekening mee houden bij de selectie van een internationale samenwerkingspartner (entiteit of individu)? Raadpleeg de intranetpagina over kennisveiligheid om te bepalen in welke scenario's dit afwegingskader van toepassing is.</p>
+          <p>Dit afwegingskader helpt mogelijke risico's te identificeren, maar stelt <strong>niet</strong> direct vast of een beoogde samenwerking wel of geen doorgang kan vinden.</p>
+          <p><strong>Is een of meer scenario's van toepassing, of heb je vragen over je voorgenomen samenwerking? Neem contact op met de onderzoeksondersteuning voor kennisveiligheid binnen je eigen faculteit.</strong></p>
+        </div>
+        <aside class="progress-card" aria-label="Voortgang checklist">
+          <div class="progress-label"><span>Besproken aandachtspunten</span><span id="progress-count">0 / 12</span></div>
+          <progress id="progress" value="0" max="12" aria-label="Voortgang besproken aandachtspunten">0</progress>
+          <p class="progress-note">Vink een punt aan zodra je het hebt besproken. Dit is geen risicoscore.</p>
+          <button class="reset-button" id="reset-checklist" type="button">Checklist wissen</button>
+        </aside>
+      </section>
+
+      <section class="section" id="affiliaties">
+        <div class="section-heading"><span class="section-number">01</span><h2>Affiliaties</h2></div>
+        <div class="question-list">
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">1a</span><p>Staat de beoogde partner (organisatie of individu) vermeld op de EU-sanctielijst of de sanctielijst van de VN-Veiligheidsraad?</p></div>
+            <div class="question-info">
+              <p>Samenwerking met gesanctioneerde personen en entiteiten is wettelijk verboden. Overtreding van sanctieregels is strafbaar.</p>
+              <details><summary>Belangrijke toelichting</summary><p>Sancties staan de samenwerking alleen in de weg wanneer ze specifiek gericht zijn tegen de partner, of wanneer de aard van de sanctie samenwerking verhindert, bijvoorbeeld door een embargo op overdracht van bepaalde wetenschappelijke kennis naar een land als geheel. Mondelinge kennisoverdracht of overdracht via e-mail kan al in strijd zijn met de sanctiewetgeving.</p></details>
+              <p><a href="https://www.sanctionsmap.eu/" target="_blank" rel="noopener noreferrer">EU Sanctions Map</a> · <a href="https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list" target="_blank" rel="noopener noreferrer">VN-sanctielijst</a></p>
+            </div>
+            <div class="review"><input id="review-1a" type="checkbox" data-review><label for="review-1a">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">1b</span><p>Gaat het om een individu: is deze persoon in de afgelopen vijf jaar verbonden geweest aan een gesanctioneerde universiteit?</p></div>
+            <div class="question-info">
+              <p><strong>Iran.</strong> Als reactie op mensenrechtenschendingen, proliferatie van kernwapens en militaire steun aan Rusland gelden internationale sancties tegen Iran. Dit geldt ook voor een aantal Iraanse kennisinstellingen. Controleer of de beoogde partner onder een of meer lopende sanctieverordeningen valt.</p>
+              <p><a href="https://www.sanctionsmap.eu/" target="_blank" rel="noopener noreferrer">Controleer de EU-sancties</a> · <a href="https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list" target="_blank" rel="noopener noreferrer">Controleer de VN-sanctielijst</a></p>
+              <div class="question-list">
+                <div class="question-info peach">
+                  <h3 class="info-title">Hongarije</h3>
+                  <p>21 Hongaarse universiteiten zijn sinds 2022 door de Europese Commissie uitgesloten voor financiering uit Horizon Europe en Erasmus+.</p>
+                  <p><strong>Let op:</strong> de Universiteit Utrecht neemt niet deel aan projecten die door het Hongaarse HU-Rizon-fonds worden gefinancierd.</p>
+                </div>
+                <div class="question-info peach">
+                  <h3 class="info-title">Rusland en Belarus</h3>
+                  <p>Sinds maart 2022 hebben Nederlandse kennisinstellingen samenwerkingsverbanden met Rusland en Belarus bevroren. Controleer de actuele sancties en richtlijnen voordat je een samenwerking aangaat.</p>
+                </div>
+              </div>
+            </div>
+            <div class="review"><input id="review-1b" type="checkbox" data-review><label for="review-1b">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">1c</span><p>Verricht de directe onderzoekspartner (onderzoekseenheid, -instituut of -groep) werkzaamheden of onderzoek voor een militaire organisatie buiten de EU?</p></div>
+            <div class="question-info">
+              <p>Verschillende statelijke actoren zijn, ook in Nederland, via kennisinstellingen actief op zoek naar kennis en technologie om hun militaire, politieke en economische macht te vergroten. Samenwerking is daarom wellicht onwenselijk.</p>
+            </div>
+            <div class="review"><input id="review-1c" type="checkbox" data-review><label for="review-1c">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">1d</span><p>Gaat het om een individu: heeft deze persoon in de afgelopen vijf jaar werkzaamheden of onderzoek verricht voor een militaire organisatie buiten de EU?</p></div>
+            <div class="question-info">
+              <p>De Nederlandse inlichtingen- en veiligheidsdiensten brengen dreigingsbeelden uit. Daarin komen China, Iran, Noord-Korea en Rusland naar voren als landen met een offensief (cyber)programma tegen Nederland en westerse belangen. Deze landen vormen een risicofactor bij internationale samenwerking. Bij sensitief technologisch onderzoek bestaat met name een risico op ongewenste kennis- en technologieoverdracht.</p>
+            </div>
+            <div class="review"><input id="review-1d" type="checkbox" data-review><label for="review-1d">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">1e</span><p>Betreft het een samenwerking met een partner uit een land met een offensief (cyber)programma tegen Nederland en westerse belangen?</p></div>
+            <div class="question-info peach">
+              <h3 class="info-title">Externe bronnen</h3>
+              <p>De volgende externe bronnen kunnen helpen om de status van je partner te verifiëren:</p>
+              <ul>
+                <li>ASPI Defence University Tracker</li>
+                <li>Named Research Organizations</li>
+                <li><a href="https://www.iranwatch.org/" target="_blank" rel="noopener noreferrer">Iran Watch</a></li>
+              </ul>
+              <p><strong>Let op:</strong> deze indices zijn slechts indicatief. Als je partner niet op een lijst voorkomt, betekent dat niet dat de samenwerking vrij is van risico's. Je facultaire onderzoeksondersteuning voor kennisveiligheid heeft toegang tot ASPI.</p>
+              <details><summary>Dreigingsbeeld Statelijke Actoren</summary><p>Raadpleeg voor meer informatie het Dreigingsbeeld Statelijke Actoren 2025 en neem bij vragen contact op met de onderzoeksondersteuning voor kennisveiligheid van je faculteit.</p></details>
+            </div>
+            <div class="review"><input id="review-1e" type="checkbox" data-review><label for="review-1e">Besproken</label></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="onderzoek">
+        <div class="section-heading"><span class="section-number">02</span><h2>Onderzoek</h2></div>
+        <div class="question-list">
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">2a</span><p>Valt het onderzoek onder de Dual-use Verordening?</p></div>
+            <div class="question-info"><p>De <a href="https://eur-lex.europa.eu/eli/reg/2021/821/oj" target="_blank" rel="noopener noreferrer">Dual-use Verordening (EU-verordening 2021/821)</a> ziet toe op strategische goederen, technologieën en diensten die zowel voor civiele als militaire doeleinden kunnen worden gebruikt. Dual-use goederen hebben doorgaans een civiele toepassing. Onderzoek naar dual-use producten, programmatuur of technologie mag niet zonder vergunning van de Centrale Dienst voor In- en Uitvoer (CDIU) worden geëxporteerd.</p></div>
+            <div class="review"><input id="review-2a" type="checkbox" data-review><label for="review-2a">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">2b</span><p>Is het onderzoek mogelijk interessant voor buitenlandse entiteiten uit het militaire, politie-, inlichtingen- of veiligheidsdomein?</p></div>
+            <div class="question-info"><p>Soms valt onderzoek niet onder de Dual-use Verordening, maar is het toch interessant voor het militaire, politie-, inlichtingen- of veiligheidsdomein in het land van de partner. Denk bijvoorbeeld aan technologieën voor massasurveillance of datasets met informatie over onderdrukte minderheden.</p></div>
+            <div class="review"><input id="review-2b" type="checkbox" data-review><label for="review-2b">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">2c</span><p>Bevat de samenwerking technologisch sensitief onderzoek?</p></div>
+            <div class="question-info"><p>Bij sensitief onderzoek gaat het om <strong>sleuteltechnologieën</strong> en Emerging Technologies. Dit zijn technologieën die door de Nederlandse overheid als militair, economisch en geopolitiek strategisch worden gezien.</p></div>
+            <div class="review"><input id="review-2c" type="checkbox" data-review><label for="review-2c">Besproken</label></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="financiering">
+        <div class="section-heading"><span class="section-number">03</span><h2>Buitenlandse financiering</h2></div>
+        <div class="question-list">
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">3a</span><p>Is er sprake van eenzijdige buitenlandse financiering van het gezamenlijk onderzoek of van nieuwe (tijdelijke) medewerkers?</p></div>
+            <div class="question-info"><p>Om onderzoek en onderwijs te beïnvloeden kan een statelijke actor financiële middelen inzetten als stimulans (beloning) of drukmiddel (bedreiging). Er kan ook financiële afhankelijkheid ontstaan voor een wetenschapper of student. De druk kan leiden tot zelfcensuur of ertoe dat academici worden gehinderd onderzoeksresultaten te publiceren wanneer deze niet in lijn zijn met de wensen van de statelijke actor.</p></div>
+            <div class="review"><input id="review-3a" type="checkbox" data-review><label for="review-3a">Besproken</label></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="kernwaarden">
+        <div class="section-heading"><span class="section-number">04</span><h2>Academische kernwaarden</h2></div>
+        <div class="question-list">
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">4a</span><p>Is er een risico dat het voorgenomen onderzoek bijdraagt aan een verslechtering van de mensenrechtensituatie, of tot andere onethische toepassingen leidt, in het land van de samenwerkingspartner of elders?</p></div>
+            <div class="question-info">
+              <p>Houd hierbij rekening met:</p>
+              <ul><li>de inhoud van de samenwerking;</li><li>het profiel van de directe onderzoekspartner (onderzoekseenheid).</li></ul>
+            </div>
+            <aside class="question-info peach">
+              <h3 class="info-title">Wetenschappelijke integriteit</h3>
+              <p>Raadpleeg de <a href="https://www.universiteitenvannederland.nl/onderwerpen/onderwijs-en-onderzoek/wetenschappelijke-integriteit" target="_blank" rel="noopener noreferrer">Nederlandse gedragscode wetenschappelijke integriteit</a> wanneer je vragen hebt over academische kernwaarden en/of wetenschappelijke integriteit.</p>
+            </aside>
+            <div class="review"><input id="review-4a" type="checkbox" data-review><label for="review-4a">Besproken</label></div>
+          </article>
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">4b</span><p>Is de partner afkomstig uit een land met een score van 0,40 of lager op de Academic Freedom Index?</p></div>
+            <div class="question-info"><p>Een score van 0,40 of lager betekent niet direct dat samenwerking onwenselijk is, maar is wel een indicatie dat extra zorgvuldigheid geboden is.</p><p><a href="https://academic-freedom-index.net/" target="_blank" rel="noopener noreferrer">Academic Freedom Index</a></p></div>
+            <div class="review"><input id="review-4b" type="checkbox" data-review><label for="review-4b">Besproken</label></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="overige-risicos">
+        <div class="section-heading"><span class="section-number">05</span><h2>Overige risico's</h2></div>
+        <div class="question-list">
+          <article class="question">
+            <div class="question-prompt"><span class="question-id">5a</span><p>Zijn er andere, niet hierboven genoemde kennisveiligheidsrisico's verbonden aan samenwerking met de beoogde partner, die de belangen van het wetenschappelijk onderzoek, de onderzoekers of de Universiteit Utrecht kunnen schaden?</p></div>
+            <div class="question-info"><p>Noteer eventuele aanvullende aandachtspunten en bespreek ze met de onderzoeksondersteuning voor kennisveiligheid binnen je faculteit.</p></div>
+            <div class="review"><input id="review-5a" type="checkbox" data-review><label for="review-5a">Besproken</label></div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="closing">
+        <p class="eyebrow">Blijf evalueren</p>
+        <h2>Een samenwerking kan veranderen</h2>
+        <p>Omstandigheden kunnen gedurende de looptijd veranderen. Evalueer je partnerschap daarom periodiek; ook dan kun je dit afwegingskader gebruiken. Heb je vragen? Neem contact op met de onderzoeksondersteuning voor kennisveiligheid binnen je eigen faculteit.</p>
+      </aside>
+
+      <footer><p>Afwegingskader kennisveiligheid · Informatief hulpmiddel; raadpleeg je faculteit voor advies over een specifieke samenwerking.</p></footer>
+    </main>
+    <script>
+      const checks = [...document.querySelectorAll("[data-review]")];
+      const progress = document.querySelector("#progress");
+      const count = document.querySelector("#progress-count");
+      const storageKey = "kennisveiligheid-checklist-v1";
+
+      function updateProgress() {
+        const completed = checks.filter((check) => check.checked).length;
+        progress.value = completed;
+        count.textContent = `${completed} / ${checks.length}`;
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        checks.forEach((check) => { check.checked = saved.includes(check.id); });
+      } catch (error) {
+        console.warn("Checklistvoortgang kon niet worden geladen.", error);
+      }
+      updateProgress();
+
+      checks.forEach((check) => check.addEventListener("change", () => {
+        updateProgress();
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(checks.filter((item) => item.checked).map((item) => item.id)));
+        } catch (error) {
+          console.warn("Checklistvoortgang kon niet worden opgeslagen.", error);
+        }
+      }));
+
+      document.querySelector("#reset-checklist").addEventListener("click", () => {
+        checks.forEach((check) => { check.checked = false; });
+        updateProgress();
+        try {
+          localStorage.removeItem(storageKey);
+        } catch (error) {
+          console.warn("Checklistvoortgang kon niet worden gewist.", error);
+        }
+      });
+    </script>
+  </body>
+</html>
