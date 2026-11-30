@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fffdf5">
+    <meta name="theme-color" content="#202124">
     <meta
       name="description"
       content="Een praktisch afwegingskader om mogelijke kennisveiligheidsrisico's bij internationale samenwerking te bespreken."
@@ -12,18 +12,16 @@
     <style>
       :root {
         color-scheme: light;
-        --paper: #fffdf5;
-        --ink: #1e211c;
-        --muted: #65675e;
-        --yellow: #f6c900;
-        --yellow-light: #fff3c9;
-        --peach: #f8c1a4;
-        --teal: #c5e8e1;
-        --line: #ded8c8;
-        --blue: #315f8a;
+        --paper: #efeeec;
+        --surface: #ffffff;
+        --ink: #202124;
+        --muted: #61656a;
+        --red: #c40032;
+        --soft: #e4e2e0;
+        --line: #d1cfcd;
         --serif: Georgia, "Times New Roman", serif;
         --sans: "Segoe UI", Arial, sans-serif;
-        font-family: var(--serif);
+        font-family: var(--sans);
         color: var(--ink);
         background: var(--paper);
         scroll-behavior: smooth;
@@ -35,16 +33,14 @@
       body {
         margin: 0;
         min-width: 320px;
-        background:
-          radial-gradient(ellipse at 90% 4%, rgba(246, 201, 0, .1), transparent 25rem),
-          var(--paper);
+        background: var(--paper);
         line-height: 1.6;
       }
 
-      a { color: var(--blue); text-decoration-thickness: .08em; text-underline-offset: .15em; }
-      a:hover { color: #173c60; }
-      a:focus-visible, button:focus-visible, input:focus-visible + label {
-        outline: 3px solid #315f8a;
+      a { color: var(--red); text-decoration-thickness: .08em; text-underline-offset: .15em; }
+      a:hover { color: #8f0025; }
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+        outline: 3px solid var(--red);
         outline-offset: 3px;
       }
 
@@ -65,19 +61,31 @@
         z-index: 10;
         top: 0;
         border-bottom: 1px solid var(--line);
-        background: rgba(255, 253, 245, .95);
-        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, .96);
+        backdrop-filter: blur(10px);
+      }
+      #reading-progress {
+        position: fixed;
+        z-index: 30;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: var(--red);
+        transition: width .12s linear;
       }
       .topbar-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1.5rem;
-        width: min(1120px, calc(100% - 3rem));
-        min-height: 66px;
+        width: min(1180px, calc(100% - 3rem));
+        min-height: 72px;
         margin: auto;
       }
       .brand {
+        display: inline-flex;
+        align-items: center;
         color: var(--ink);
         font-family: var(--sans);
         font-size: .88rem;
@@ -87,64 +95,153 @@
         white-space: nowrap;
       }
       .brand-mark {
-        display: inline-grid;
-        width: 1.7rem;
-        height: 1.7rem;
-        margin-right: .55rem;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--yellow);
-        font-size: .8rem;
+        display: block;
+        width: 198px;
+        height: 34px;
+        padding: 5px 7px;
+        background: #1d1f22;
+        object-fit: contain;
+        filter: none;
+        transition: opacity .2s ease, transform .2s ease;
       }
-      nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+      .brand:hover .brand-mark {
+        transform: translateY(-1px);
+        opacity: .82;
+      }
+      nav { display: flex; flex-wrap: wrap; gap: .15rem; }
       nav a {
-        padding: .45rem .65rem;
-        border-radius: 999px;
+        padding: .5rem .55rem;
+        border-bottom: 2px solid transparent;
         color: var(--muted);
         font-family: var(--sans);
         font-size: .78rem;
-        font-weight: 650;
+        font-weight: 700;
         text-decoration: none;
+        transition: border-color .18s ease, color .18s ease, transform .18s ease;
       }
-      nav a:hover { background: var(--yellow-light); color: var(--ink); }
+      nav a:hover { border-color: var(--red); color: var(--ink); }
+      nav a:active { transform: scale(.96); }
 
-      main { width: min(1000px, calc(100% - 3rem)); margin: auto; }
-      .hero { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; }
+      main { width: min(1120px, calc(100% - 3rem)); margin: auto; }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr);
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+        margin: 2rem 0 2.25rem;
+        padding: clamp(2.5rem, 5vw, 4rem);
+        border-radius: 3px;
+        background: #202124;
+        color: white;
+        box-shadow: 0 18px 48px rgba(32, 33, 36, .12);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        right: -120px;
+        bottom: -190px;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 38px rgba(255, 255, 255, .025),
+          0 0 0 76px rgba(255, 255, 255, .018);
+      }
+      .hero > * { position: relative; z-index: 1; }
+      .hero-copy { max-width: 720px; animation: hero-enter .7s ease-out both; }
+      .hero-summary {
+        padding: 1.5rem 0 1.5rem 2rem;
+        border-left: 1px solid rgba(255, 255, 255, .24);
+        animation: hero-enter .7s .12s ease-out both;
+      }
+      .hero-metric {
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+        margin-bottom: 1.25rem;
+      }
+      .hero-metric-number {
+        color: #fff;
+        font-family: var(--serif);
+        font-size: 5rem;
+        letter-spacing: -.08em;
+        line-height: .9;
+      }
+      .hero-metric-label {
+        color: #e4e5e5;
+        font-size: .88rem;
+        font-weight: 650;
+        line-height: 1.4;
+      }
+      .hero-summary p { margin: 0; color: #c5c7c9; font-size: .85rem; line-height: 1.55; }
+      .hero-summary strong { color: #fff; }
+      @keyframes hero-enter {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       .eyebrow {
         margin: 0 0 .65rem;
-        color: #765d00;
+        color: var(--red);
         font-family: var(--sans);
         font-size: .76rem;
         font-weight: 750;
         letter-spacing: .12em;
         text-transform: uppercase;
       }
+      .hero .eyebrow { color: #e3e4e5; }
+      .hero .eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 1.25rem;
+        height: 2px;
+        margin: 0 .55rem .22rem 0;
+        background: var(--red);
+      }
       h1, h2, h3, p { margin-top: 0; }
       h1 {
         max-width: 780px;
         margin-bottom: 1rem;
-        font-size: clamp(2.6rem, 7vw, 5rem);
+        font-family: var(--serif);
+        font-size: clamp(3rem, 5.5vw, 4.9rem);
         font-weight: 500;
-        letter-spacing: -.055em;
-        line-height: 1.03;
+        letter-spacing: -.045em;
+        line-height: .98;
       }
-      .hero-lede { max-width: 680px; color: #484a42; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+      .hero-lede {
+        max-width: 620px;
+        color: #e7e7e3;
+        font-family: var(--serif);
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        line-height: 1.5;
+      }
 
       .intro {
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(240px, .8fr);
-        gap: 1.25rem;
-        margin: 1rem 0 3.75rem;
+        grid-template-columns: minmax(0, 1.55fr) 330px;
+        gap: 1.5rem;
+        margin: 0 0 4.5rem;
       }
       .intro-copy, .progress-card {
         padding: clamp(1.3rem, 3vw, 2rem);
         border: 1px solid var(--line);
-        border-radius: 5px;
+        background: var(--surface);
+        box-shadow: 0 12px 32px rgba(29, 31, 34, .06);
       }
-      .intro-copy { background: var(--yellow-light); }
+      .intro-copy { border-top: 4px solid var(--red); }
       .intro-copy p:last-child { margin-bottom: 0; }
       .intro-copy strong { font-weight: 700; }
-      .progress-card { display: flex; flex-direction: column; justify-content: center; background: white; }
+      .progress-card { display: flex; flex-direction: column; justify-content: center; }
+      .progress-card::before {
+        content: "";
+        display: block;
+        width: 42px;
+        height: 4px;
+        margin-bottom: 1rem;
+        background: var(--red);
+      }
       .progress-label {
         display: flex;
         justify-content: space-between;
@@ -154,19 +251,308 @@
         font-size: .84rem;
         font-weight: 700;
       }
-      progress { width: 100%; height: .65rem; accent-color: #967500; }
+      progress { width: 100%; height: .65rem; accent-color: var(--red); }
+      progress::-webkit-progress-bar { background: #d8d6d4; }
+      progress::-webkit-progress-value { background: var(--red); transition: width .35s ease; }
+      progress::-moz-progress-bar { background: var(--red); transition: width .35s ease; }
       .progress-note { margin: .55rem 0 0; color: var(--muted); font-family: var(--sans); font-size: .75rem; }
+      .assessment-status {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        margin-top: .8rem;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: .78rem;
+        font-weight: 750;
+      }
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: #aeb2b4;
+        transition: background .25s ease, box-shadow .25s ease;
+      }
+      .assessment-status.in-progress .status-dot {
+        background: var(--red);
+        box-shadow: 0 0 0 5px rgba(196, 0, 50, .08);
+      }
+      .assessment-status.complete .status-dot {
+        background: var(--ink);
+        box-shadow: 0 0 0 5px rgba(32, 33, 36, .08);
+      }
       .reset-button {
         align-self: flex-start;
         margin-top: 1rem;
         padding: 0;
         border: 0;
         background: none;
-        color: var(--blue);
+        color: var(--red);
         cursor: pointer;
         font: 650 .8rem var(--sans);
         text-decoration: underline;
         text-underline-offset: .15em;
+      }
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-top: 1rem;
+      }
+      .action-button {
+        min-height: 2.25rem;
+        padding: .45rem .75rem;
+        border: 1px solid #c8cbcc;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+        font: 700 .78rem var(--sans);
+        transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+      .action-button:hover {
+        transform: translateY(-1px);
+        border-color: var(--red);
+        background: var(--soft);
+        box-shadow: 0 4px 12px rgba(32, 33, 36, .08);
+      }
+      .action-button#next-question { border-color: var(--red); background: var(--red); color: white; }
+      .action-button#next-question:hover { border-color: #a5002a; background: #a5002a; }
+      .action-button#toggle-unreviewed[aria-pressed="true"] {
+        border-color: var(--red);
+        background: #fbf0f3;
+        color: #8f0025;
+      }
+      .question-search {
+        width: 100%;
+        margin-top: 1rem;
+        padding: .65rem .75rem;
+        border: 1px solid #c8cbcc;
+        border-radius: 2px;
+        background: white;
+        font: 400 .85rem var(--sans);
+      }
+      .question.search-hidden, .question.review-hidden { display: none; }
+      .filter-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-top: .65rem;
+      }
+      .visible-count { color: var(--muted); font-size: .72rem; }
+      .question.is-active {
+        border-color: var(--red);
+        box-shadow: inset 5px 0 0 var(--red), 0 12px 32px rgba(29, 31, 34, .08);
+      }
+      .question.is-complete .question-prompt { background: #e6e4e2; }
+      nav a.active { border-bottom: 2px solid var(--red); color: var(--ink); }
+
+      .student-guide { margin: 0 0 4.5rem; }
+      .student-guide-heading {
+        max-width: 760px;
+        margin-bottom: 1.25rem;
+      }
+      .student-guide-heading .eyebrow { margin-bottom: .35rem; }
+      .student-guide-heading h2 { margin-bottom: .5rem; }
+      .student-guide-heading p:last-child { margin-bottom: 0; color: var(--muted); }
+      .student-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .85rem;
+      }
+      .student-guide-card {
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--red);
+        background: var(--surface);
+        box-shadow: 0 8px 20px rgba(32, 33, 36, .045);
+      }
+      .student-guide-step {
+        display: inline-block;
+        margin-bottom: .8rem;
+        color: var(--red);
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .student-guide-card h3 {
+        margin-bottom: .5rem;
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      .student-guide-card p, .student-guide-card ul {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: .86rem;
+      }
+      .student-guide-card ul { padding-left: 1.15rem; }
+      .student-guide-card li + li { margin-top: .35rem; }
+      .student-guide-note {
+        margin-top: .85rem;
+        padding: 1rem 1.2rem;
+        border-left: 4px solid var(--ink);
+        background: #e4e2e0;
+        color: var(--ink);
+        font-size: .84rem;
+      }
+      .student-guide-note p { margin: 0; }
+
+      .glossary { margin: 0 0 4.5rem; }
+      .glossary-heading { margin-bottom: 1.25rem; }
+      .glossary-heading .eyebrow { margin-bottom: .35rem; }
+      .glossary-heading p:last-child { margin: .5rem 0 0; color: var(--muted); }
+      .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .75rem;
+      }
+      .glossary-item {
+        align-self: start;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--red);
+        background: var(--surface);
+        box-shadow: 0 8px 20px rgba(32, 33, 36, .04);
+      }
+      .glossary-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .9rem 1rem;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: .88rem;
+        font-weight: 750;
+        list-style: none;
+      }
+      .glossary-item summary::-webkit-details-marker { display: none; }
+      .glossary-item summary::after {
+        content: "+";
+        color: var(--red);
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+      .glossary-item[open] summary::after { content: "−"; }
+      .glossary-item p {
+        margin: 0;
+        padding: 0 1rem 1rem;
+        color: var(--muted);
+        font-size: .82rem;
+      }
+      .glossary-item a { font-weight: 650; }
+
+      .topic-overview { margin: 0 0 4.5rem; }
+      .topic-overview-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 1.25rem;
+      }
+      .topic-overview-heading .eyebrow { margin-bottom: .35rem; }
+      .topic-overview-heading h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+      .topic-overview-heading > p {
+        max-width: 380px;
+        margin: 0 0 .25rem;
+        color: var(--muted);
+        font-size: .9rem;
+      }
+      .topic-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .75rem;
+      }
+      .topic-card {
+        display: flex;
+        min-height: 190px;
+        flex-direction: column;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--red);
+        background: var(--surface);
+        color: var(--ink);
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(32, 33, 36, .045);
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      }
+      .topic-card:hover {
+        transform: translateY(-4px);
+        border-color: #b7a3a8;
+        border-top-color: var(--red);
+        color: var(--ink);
+        box-shadow: 0 16px 30px rgba(32, 33, 36, .1);
+      }
+      .topic-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-bottom: 1rem;
+      }
+      .topic-number {
+        display: inline-grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--red);
+        color: white;
+        font-size: .7rem;
+        font-weight: 800;
+      }
+      .topic-count { color: var(--muted); font-size: .68rem; font-weight: 700; text-align: right; }
+      .topic-card h3 {
+        margin: 0 0 .25rem;
+        font-family: var(--serif);
+        font-size: 1.12rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .topic-card p {
+        margin: 0 0 .9rem;
+        color: var(--muted);
+        font-size: .75rem;
+        line-height: 1.4;
+      }
+      .topic-status {
+        align-self: flex-start;
+        margin: 0 0 .9rem;
+        padding: .2rem .5rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #f2f1ef;
+        color: var(--muted);
+        font-size: .65rem;
+        font-weight: 750;
+        line-height: 1.3;
+      }
+      .topic-status[data-state="in-progress"] {
+        border-color: #e5b7c3;
+        background: #fbf0f3;
+        color: #8f0025;
+      }
+      .topic-status[data-state="complete"] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: white;
+      }
+      .topic-track {
+        display: block;
+        height: 4px;
+        margin-top: auto;
+        overflow: hidden;
+        background: #e2e0de;
+      }
+      .topic-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--red);
+        transition: width .35s ease;
       }
 
       .section { margin: 0 0 4.5rem; }
@@ -175,71 +561,147 @@
         align-items: baseline;
         gap: .9rem;
         margin-bottom: 1.5rem;
-        padding: .85rem 1.2rem;
-        border: 1px solid #d6b000;
-        background: var(--yellow);
+        padding: .8rem 1rem;
+        border: 0;
+        border-left: 5px solid var(--red);
+        background: var(--ink);
+        color: white;
       }
-      .section-number { color: #4a3c00; font-family: var(--sans); font-size: .75rem; font-weight: 800; }
-      h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 500; letter-spacing: -.025em; }
+      .section-number {
+        display: inline-grid;
+        width: 2rem;
+        height: 2rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid var(--red);
+        border-radius: 50%;
+        background: var(--red);
+        color: white;
+        font-family: var(--sans);
+        font-size: .7rem;
+        font-weight: 850;
+      }
+      h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 500; letter-spacing: -.02em; }
 
       .question-list { display: grid; gap: .8rem; }
       .question {
         display: grid;
-        grid-template-columns: minmax(210px, .85fr) minmax(0, 1.5fr);
+        grid-template-columns: minmax(230px, .8fr) minmax(0, 1.35fr);
         border: 1px solid var(--line);
-        background: white;
+        background: var(--surface);
+        box-shadow: 0 8px 24px rgba(29, 31, 34, .035);
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
       }
-      .question-prompt { display: flex; align-items: flex-start; gap: .85rem; padding: 1.25rem; background: #fff9e8; }
+      .question:hover {
+        transform: translateY(-2px);
+        border-color: #b8bbbd;
+        box-shadow: 0 14px 34px rgba(29, 31, 34, .08);
+      }
+      .question:hover .question-id { border-color: var(--red); }
+      .question-prompt { display: flex; align-items: flex-start; gap: .85rem; padding: 1.35rem; background: #f2f1ef; }
       .question-id {
         flex: 0 0 auto;
         display: grid;
-        width: 2rem;
-        height: 2rem;
+        width: 2.15rem;
+        height: 2.15rem;
         place-items: center;
-        border: 1px solid #d5c7a6;
+        border: 1px solid #c9c7c5;
         border-radius: 50%;
-        background: var(--paper);
+        background: white;
+        color: var(--ink);
         font-family: var(--sans);
         font-size: .77rem;
         font-weight: 800;
+        transition: background .22s ease, color .22s ease, border-color .22s ease;
       }
-      .question-prompt p { margin: .05rem 0 0; font-size: 1.03rem; line-height: 1.45; }
-      .question-info { padding: 1.25rem 1.4rem; }
+      .question.is-complete .question-id {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: white;
+      }
+      .question-prompt p {
+        margin: .05rem 0 0;
+        font-family: var(--serif);
+        font-size: 1.12rem;
+        line-height: 1.42;
+      }
+      .question-info {
+        padding: 1.35rem 1.5rem;
+        font-family: var(--sans);
+        font-size: .94rem;
+        line-height: 1.55;
+      }
       .question-info p:last-child { margin-bottom: 0; }
       .question-info ul { margin: .4rem 0; padding-left: 1.2rem; }
       .question-info li + li { margin-top: .35rem; }
-      .question-info.peach { background: #fff2e9; }
-      .question-info.teal { background: #eef9f5; }
+      .question-info.peach { background: #f7f6f4; }
+      .question-info.teal { background: #eeedeb; }
       .info-title {
         margin: 0 0 .6rem;
         padding-bottom: .55rem;
-        border-bottom: 1px dotted #b8a993;
+        border-bottom: 1px solid #d9dbdc;
         font-family: var(--sans);
         font-size: .9rem;
         font-weight: 750;
       }
       .question-info details { margin-top: .75rem; }
-      .question-info summary { color: var(--blue); cursor: pointer; font-family: var(--sans); font-size: .82rem; font-weight: 700; }
+      .question-info summary { color: var(--red); cursor: pointer; font-family: var(--sans); font-size: .82rem; font-weight: 700; }
+      .question-info details[open] summary { margin-bottom: .2rem; }
       .question-info details p { margin: .55rem 0 0; font-size: .91rem; }
 
       .review {
         display: flex;
         align-items: center;
         gap: .5rem;
+        flex-wrap: wrap;
         padding: .7rem 1.25rem;
         border-top: 1px solid var(--line);
+        background: #f2f1ef;
         color: var(--muted);
         font-family: var(--sans);
         font-size: .77rem;
       }
-      .review input { width: 1rem; height: 1rem; accent-color: #765d00; }
+      .review input { width: 1rem; height: 1rem; accent-color: var(--red); }
       .review label { cursor: pointer; }
+      .answer-options {
+        display: flex;
+        gap: .35rem;
+        margin-left: auto;
+      }
+      .answer-button {
+        min-width: 58px;
+        padding: .42rem .55rem;
+        border: 1px solid #cfd2d3;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+        font: 700 .74rem var(--sans);
+      }
+      .answer-button:hover { border-color: var(--red); color: var(--red); }
+      .answer-button.selected {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: white;
+      }
+      .answer-button[data-answer="yes"].selected { background: var(--red); border-color: var(--red); }
+      .answer-button[data-answer="unknown"].selected { background: #777a7d; border-color: #777a7d; }
+      .question-note {
+        width: 100%;
+        min-height: 4.2rem;
+        margin-top: .15rem;
+        padding: .55rem .65rem;
+        resize: vertical;
+        border: 1px solid #c8cbcc;
+        background: #fff;
+        font: 400 .82rem var(--sans);
+      }
 
       .closing {
         margin: 0 0 5rem;
         padding: clamp(1.4rem, 4vw, 2.3rem);
-        border: 1px solid #9dcfc5;
-        background: var(--teal);
+        border: 0;
+        border-left: 5px solid var(--red);
+        background: #e4e2e0;
       }
       .closing h2 { margin-bottom: .5rem; }
       .closing p:last-child { margin: 0; }
@@ -257,12 +719,62 @@
         nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .15rem; }
         nav a { flex: 0 0 auto; padding-inline: .55rem; }
         main { width: min(100% - 2rem, 1000px); }
-        .hero { padding-top: 3rem; }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+          min-height: 0;
+          margin-top: 1rem;
+          padding: 2.25rem 1.4rem;
+        }
+        .hero h1 { font-size: clamp(2.45rem, 13vw, 3.5rem); }
+        .hero-summary {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1.2rem 0 0;
+          border-top: 1px solid rgba(255, 255, 255, .24);
+          border-left: 0;
+        }
+        .hero-metric { flex: 0 0 auto; margin: 0; }
+        .hero-metric-number { font-size: 3.5rem; }
+        .hero-summary p { max-width: 250px; }
         .intro { grid-template-columns: 1fr; margin-bottom: 3rem; }
+        .student-guide-grid { grid-template-columns: 1fr; }
+        .student-guide { margin-bottom: 3rem; }
+        .glossary-grid { grid-template-columns: 1fr; }
+        .glossary { margin-bottom: 3rem; }
+        .topic-overview-heading { align-items: flex-start; flex-direction: column; gap: .5rem; }
+        .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .topic-card { min-height: 175px; padding: .85rem; }
         .question { grid-template-columns: 1fr; }
         .question-prompt { padding-bottom: 1rem; }
         .question-info { padding: 1rem 1.25rem 1.25rem; }
+        .review { padding-inline: 1rem; }
+        .answer-options { margin-left: 0; }
         .section { margin-bottom: 3.25rem; }
+      }
+
+      @media (min-width: 701px) and (max-width: 900px) {
+        .hero { grid-template-columns: minmax(0, 1fr) 230px; padding-inline: 2rem; }
+        .hero-metric-number { font-size: 4rem; }
+        .intro { grid-template-columns: minmax(0, 1fr) 290px; }
+        .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 380px) {
+        .topic-grid { grid-template-columns: 1fr; }
+        .topic-card { min-height: 150px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        :root { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-delay: 0ms !important;
+          transition-duration: .01ms !important;
+        }
+        .question:hover { transform: none; }
       }
 
       @media print {
@@ -270,7 +782,9 @@
         body { background: white; }
         .topbar, .progress-card, .review, .skip-link { display: none; }
         main { width: 100%; }
-        .hero { padding: 0 0 1.5rem; }
+        .hero { padding: 1rem 0; background: white; color: black; box-shadow: none; }
+        .hero .eyebrow, .hero-lede { color: #333; }
+        .hero-summary { display: none; }
         .intro { grid-template-columns: 1fr; margin-bottom: 2rem; }
         .section { margin-bottom: 2rem; break-inside: avoid; }
         .question { break-inside: avoid; }
@@ -280,10 +794,13 @@
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <div id="reading-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#inhoud">Ga naar de inhoudspagina</a>
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">U</span>Knowledge Security</a>
+        <a class="brand" href="#top" aria-label="Hogeschool Rotterdam - Knowledge Security">
+          <img class="brand-mark" src="assets/hogeschool-rotterdam-logo.svg" alt="Hogeschool Rotterdam">
+        </a>
         <nav aria-label="Onderdelen van het afwegingskader">
           <a href="#affiliaties">1 · Affiliaties</a>
           <a href="#onderzoek">2 · Onderzoek</a>
@@ -296,9 +813,18 @@
 
     <main id="inhoud">
       <header class="hero" id="top">
-        <p class="eyebrow">Knowledge Security · Universiteit Utrecht</p>
-        <h1>Afwegingskader kennisveiligheid</h1>
-        <p class="hero-lede">Een praktisch hulpmiddel om mogelijke risico's bij internationale samenwerking in beeld te brengen en zorgvuldig te bespreken.</p>
+        <div class="hero-copy">
+          <p class="eyebrow">Knowledge Security · Hogeschool Rotterdam</p>
+          <h1>Afwegingskader kennisveiligheid</h1>
+          <p class="hero-lede">Een praktisch hulpmiddel om mogelijke risico's bij internationale samenwerking in beeld te brengen en zorgvuldig te bespreken.</p>
+        </div>
+        <aside class="hero-summary" aria-label="Overzicht van het afwegingskader">
+          <div class="hero-metric">
+            <span class="hero-metric-number">12</span>
+            <span class="hero-metric-label">aandachtspunten<br>in vijf thema's</span>
+          </div>
+          <p><strong>Geen risicoscore.</strong><br>Gebruik de vragen als startpunt voor een zorgvuldig gesprek.</p>
+        </aside>
       </header>
 
       <section class="intro" aria-label="Over dit afwegingskader">
@@ -311,8 +837,131 @@
           <div class="progress-label"><span>Besproken aandachtspunten</span><span id="progress-count">0 / 12</span></div>
           <progress id="progress" value="0" max="12" aria-label="Voortgang besproken aandachtspunten">0</progress>
           <p class="progress-note">Vink een punt aan zodra je het hebt besproken. Dit is geen risicoscore.</p>
-          <button class="reset-button" id="reset-checklist" type="button">Checklist wissen</button>
+          <div class="assessment-status" id="assessment-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span>Nog niet gestart</span></div>
+          <input class="question-search" id="question-search" type="search" placeholder="Zoek een aandachtspunt..." aria-label="Zoek een aandachtspunt">
+          <div class="filter-row">
+            <button class="action-button" id="toggle-unreviewed" type="button" aria-pressed="false">Toon alleen niet-besproken punten</button>
+            <span class="visible-count" id="visible-count" role="status" aria-live="polite"></span>
+          </div>
+          <div class="action-row">
+            <button class="action-button" id="next-question" type="button">Naar volgende punt</button>
+            <button class="action-button" id="print-page" type="button">Afdrukken</button>
+            <button class="reset-button" id="reset-checklist" type="button">Alles wissen</button>
+          </div>
         </aside>
+      </section>
+
+      <section class="student-guide" aria-labelledby="student-guide-title">
+        <div class="student-guide-heading">
+          <p class="eyebrow">Voor studenten</p>
+          <h2 id="student-guide-title">Je hoeft dit niet alleen uit te zoeken.</h2>
+          <p>Gebruik de vragen als voorbereiding op een gesprek met je begeleider. Dit kader helpt aandachtspunten te herkennen, maar geeft zelf geen toestemming of definitief oordeel.</p>
+        </div>
+        <div class="student-guide-grid">
+          <article class="student-guide-card">
+            <span class="student-guide-step">01 · Vooraf</span>
+            <h3>Breng je project in beeld</h3>
+            <ul>
+              <li>Met welke organisatie of onderzoeksgroep werk je samen?</li>
+              <li>Wat ga je doen en welke kennis, data, software of apparatuur deel je?</li>
+              <li>Zijn er afspraken over financiering, geheimhouding, publicatie of eigendom?</li>
+            </ul>
+          </article>
+          <article class="student-guide-card">
+            <span class="student-guide-step">02 · Tijdens het invullen</span>
+            <h3>Twijfel is een antwoord</h3>
+            <p>Kies <strong>Onbekend</strong> als je iets niet kunt nagaan. Noteer wat je nog wilt vragen of controleren; je hoeft geen risico-inschatting te maken of zelf conclusies te trekken.</p>
+          </article>
+          <article class="student-guide-card">
+            <span class="student-guide-step">03 · Bij vragen</span>
+            <h3>Bespreek het op tijd</h3>
+            <p>Neem je vragen mee naar je begeleider of docent. Die kan je zo nodig in contact brengen met de onderzoeksondersteuning voor kennisveiligheid binnen de faculteit.</p>
+          </article>
+        </div>
+        <aside class="student-guide-note">
+          <p><strong>Let op met je notities.</strong> Je antwoorden en notities worden in deze browser bewaard en niet via deze pagina naar een centraal systeem verstuurd. Vul geen persoonsgegevens of vertrouwelijke projectinformatie in. Gebruik op een gedeelde computer na afloop <strong>Alles wissen</strong>.</p>
+        </aside>
+      </section>
+
+      <section class="glossary" aria-labelledby="glossary-title">
+        <div class="glossary-heading">
+          <p class="eyebrow">Begrippen uitgelegd</p>
+          <h2 id="glossary-title">Wat betekenen deze woorden?</h2>
+          <p>Klap een begrip open voor een korte uitleg. De uitleg helpt je de vragen te begrijpen, maar vervangt geen advies over een specifieke situatie.</p>
+        </div>
+        <div class="glossary-grid">
+          <details class="glossary-item">
+            <summary>Affiliatie</summary>
+            <p>Een formele of informele band met een organisatie, zoals een functie, onderzoeksgroep, gastaanstelling of eerdere verbondenheid. Kijk dus niet alleen naar iemands huidige werkgever.</p>
+          </details>
+          <details class="glossary-item">
+            <summary>Sancties</summary>
+            <p>Juridische maatregelen tegen landen, organisaties of personen. Ze kunnen bijvoorbeeld samenwerking, financiering of kennisoverdracht beperken. Een mogelijke overeenkomst op een lijst moet zorgvuldig worden gecontroleerd; vraag bij twijfel advies en raadpleeg bijvoorbeeld de <a href="https://www.sanctionsmap.eu/" target="_blank" rel="noopener noreferrer">EU Sanctions Map</a>.</p>
+          </details>
+          <details class="glossary-item">
+            <summary>Dual-use</summary>
+            <p>Goederen, software of technologie met een civiele toepassing die ook militair gebruikt kan worden. Voor bepaalde overdrachten kunnen exportregels gelden. Lees de <a href="https://eur-lex.europa.eu/eli/reg/2021/821/oj" target="_blank" rel="noopener noreferrer">EU Dual-useverordening</a> en overleg bij twijfel met deskundigen.</p>
+          </details>
+          <details class="glossary-item">
+            <summary>Technologisch sensitief onderzoek</summary>
+            <p>Onderzoek naar sleuteltechnologieën of opkomende technologieën die strategisch belangrijk kunnen zijn. Dat maakt onderzoek niet automatisch onwenselijk; de toepassing, toegang en context van de samenwerking tellen mee.</p>
+          </details>
+          <details class="glossary-item">
+            <summary>Kennisoverdracht</summary>
+            <p>Kennis kan worden gedeeld via apparatuur, maar ook via bestanden, software, presentaties, e-mail, uitleg of toegang op afstand. Of er regels gelden, hangt af van wat je deelt en met wie. Vraag advies als je twijfelt voordat je iets deelt.</p>
+          </details>
+          <details class="glossary-item">
+            <summary>Academische vrijheid</summary>
+            <p>De ruimte om onderzoeksvragen te stellen, onderzoek uit te voeren, resultaten te bespreken en te publiceren zonder ongepaste druk. Een score, zoals op de <a href="https://academic-freedom-index.net/" target="_blank" rel="noopener noreferrer">Academic Freedom Index</a>, is een signaal om mee te wegen en geen oordeel over een individuele onderzoeker of samenwerking.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="topic-overview" aria-labelledby="topic-overview-title">
+        <div class="topic-overview-heading">
+          <div>
+            <p class="eyebrow">In één oogopslag</p>
+            <h2 id="topic-overview-title">Vijf thema's. Twaalf aandachtspunten.</h2>
+          </div>
+          <p>Kies een thema om direct naar de vragen te gaan. Je voortgang wordt per thema bijgehouden.</p>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-card" href="#affiliaties" data-topic="affiliaties">
+            <div class="topic-card-top"><span class="topic-number">01</span><span class="topic-count" data-topic-count></span></div>
+            <h3>Affiliaties</h3>
+            <p>Partner, affiliaties en sancties</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+          <a class="topic-card" href="#onderzoek" data-topic="onderzoek">
+            <div class="topic-card-top"><span class="topic-number">02</span><span class="topic-count" data-topic-count></span></div>
+            <h3>Onderzoek</h3>
+            <p>Dual-use en gevoelige technologie</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+          <a class="topic-card" href="#financiering" data-topic="financiering">
+            <div class="topic-card-top"><span class="topic-number">03</span><span class="topic-count" data-topic-count></span></div>
+            <h3>Buitenlandse financiering</h3>
+            <p>Financiering en afhankelijkheden</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+          <a class="topic-card" href="#kernwaarden" data-topic="kernwaarden">
+            <div class="topic-card-top"><span class="topic-number">04</span><span class="topic-count" data-topic-count></span></div>
+            <h3>Academische kernwaarden</h3>
+            <p>Mensenrechten en academische vrijheid</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+          <a class="topic-card" href="#overige-risicos" data-topic="overige-risicos">
+            <div class="topic-card-top"><span class="topic-number">05</span><span class="topic-count" data-topic-count></span></div>
+            <h3>Overige risico's</h3>
+            <p>Aanvullende aandachtspunten</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+        </div>
       </section>
 
       <section class="section" id="affiliaties">
@@ -366,7 +1015,7 @@
               <h3 class="info-title">Externe bronnen</h3>
               <p>De volgende externe bronnen kunnen helpen om de status van je partner te verifiëren:</p>
               <ul>
-                <li>ASPI Defence University Tracker</li>
+                <li>ASPI Defence Hogeschool Tracker</li>
                 <li>Named Research Organizations</li>
                 <li><a href="https://www.iranwatch.org/" target="_blank" rel="noopener noreferrer">Iran Watch</a></li>
               </ul>
@@ -457,32 +1106,159 @@
       const progress = document.querySelector("#progress");
       const count = document.querySelector("#progress-count");
       const storageKey = "kennisveiligheid-checklist-v1";
+      const questionSearch = document.querySelector("#question-search");
+      const filterButton = document.querySelector("#toggle-unreviewed");
+      const visibleCount = document.querySelector("#visible-count");
+      const questions = [...document.querySelectorAll(".question")];
+      let unreviewedOnly = false;
+
+      function updateQuestionVisibility() {
+        const term = questionSearch.value.trim().toLowerCase();
+        let visible = 0;
+        questions.forEach((question) => {
+          const matchesSearch = !term || question.textContent.toLowerCase().includes(term);
+          const reviewed = question.querySelector("[data-review]").checked;
+          const hiddenByReview = unreviewedOnly && reviewed;
+          question.classList.toggle("search-hidden", !matchesSearch);
+          question.classList.toggle("review-hidden", hiddenByReview);
+          if (matchesSearch && !hiddenByReview) visible++;
+        });
+        visibleCount.textContent = `${visible} ${visible === 1 ? "aandachtspunt" : "aandachtspunten"} zichtbaar`;
+      }
 
       function updateProgress() {
         const completed = checks.filter((check) => check.checked).length;
         progress.value = completed;
         count.textContent = `${completed} / ${checks.length}`;
+        const status = document.querySelector("#assessment-status");
+        const statusText = status.querySelector("span:last-child");
+        status.classList.toggle("in-progress", completed > 0 && completed < checks.length);
+        status.classList.toggle("complete", completed === checks.length);
+        statusText.textContent = completed === 0
+          ? "Nog niet gestart"
+          : completed === checks.length
+            ? "Afwegingsgesprek voltooid"
+            : `${completed} van ${checks.length} punten besproken`;
+        checks.forEach((check) => {
+          check.closest(".question").classList.toggle("is-complete", check.checked);
+        });
+        document.querySelectorAll("[data-topic]").forEach((card) => {
+          const section = document.getElementById(card.dataset.topic);
+          const topicChecks = [...section.querySelectorAll("[data-review]")];
+          const topicCompleted = topicChecks.filter((check) => check.checked).length;
+          card.querySelector("[data-topic-count]").textContent = `${topicCompleted} van ${topicChecks.length} besproken`;
+          const topicStatus = card.querySelector("[data-topic-status]");
+          const state = topicCompleted === 0
+            ? "not-started"
+            : topicCompleted === topicChecks.length
+              ? "complete"
+              : "in-progress";
+          topicStatus.dataset.state = state;
+          topicStatus.textContent = state === "not-started"
+            ? "Nog niet gestart"
+            : state === "complete"
+              ? "Alles besproken"
+              : "In gesprek";
+          card.querySelector("[data-topic-bar]").style.width =
+            `${topicChecks.length ? (topicCompleted / topicChecks.length) * 100 : 0}%`;
+        });
+        updateQuestionVisibility();
       }
 
+      checks.forEach((check) => {
+        const review = check.closest(".review");
+        const options = document.createElement("div");
+        options.className = "answer-options";
+        options.setAttribute("role", "group");
+        options.setAttribute("aria-label", "Antwoord op " + check.id.replace("review-", ""));
+
+        [["yes", "Ja"], ["no", "Nee"], ["unknown", "Onbekend"]].forEach(([value, label]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer-button";
+          button.dataset.answer = value;
+          button.textContent = label;
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => {
+            options.querySelectorAll(".answer-button").forEach((item) => {
+              item.classList.remove("selected");
+              item.setAttribute("aria-pressed", "false");
+            });
+            button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
+            check.checked = true;
+            check.dispatchEvent(new Event("change", { bubbles: true }));
+          });
+          options.appendChild(button);
+        });
+        review.appendChild(options);
+
+        const note = document.createElement("textarea");
+        note.className = "question-note";
+        note.dataset.note = check.id;
+        note.placeholder = "Notitie of afspraak toevoegen...";
+        note.setAttribute("aria-label", "Notitie bij " + check.id.replace("review-", ""));
+        review.appendChild(note);
+      });
+
       try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        checks.forEach((check) => { check.checked = saved.includes(check.id); });
+        const raw = JSON.parse(localStorage.getItem(storageKey) || "null");
+        const saved = Array.isArray(raw) ? { checks: raw } : (raw || {});
+        checks.forEach((check) => {
+          check.checked = (saved.checks || []).includes(check.id);
+          const answer = saved.answers && saved.answers[check.id];
+          if (answer) {
+            const button = check.closest(".review").querySelector(`[data-answer="${answer}"]`);
+            if (button) {
+              button.classList.add("selected");
+              button.setAttribute("aria-pressed", "true");
+            }
+          }
+          const note = document.querySelector(`[data-note="${check.id}"]`);
+          if (note && saved.notes) note.value = saved.notes[check.id] || "";
+        });
       } catch (error) {
         console.warn("Checklistvoortgang kon niet worden geladen.", error);
       }
       updateProgress();
 
-      checks.forEach((check) => check.addEventListener("change", () => {
-        updateProgress();
+      function saveProgress() {
         try {
-          localStorage.setItem(storageKey, JSON.stringify(checks.filter((item) => item.checked).map((item) => item.id)));
+          const answers = {};
+          const notes = {};
+          checks.forEach((check) => {
+            const selected = check.closest(".review").querySelector(".answer-button.selected");
+            if (selected) answers[check.id] = selected.dataset.answer;
+            const note = document.querySelector(`[data-note="${check.id}"]`);
+            if (note && note.value.trim()) notes[check.id] = note.value.trim();
+          });
+          localStorage.setItem(storageKey, JSON.stringify({
+            checks: checks.filter((item) => item.checked).map((item) => item.id),
+            answers,
+            notes
+          }));
         } catch (error) {
           console.warn("Checklistvoortgang kon niet worden opgeslagen.", error);
         }
-      }));
+      }
+
+      checks.forEach((check) => {
+        check.addEventListener("change", () => {
+          updateProgress();
+          saveProgress();
+        });
+      });
+      document.querySelectorAll("[data-note]").forEach((note) => {
+        note.addEventListener("input", saveProgress);
+      });
 
       document.querySelector("#reset-checklist").addEventListener("click", () => {
         checks.forEach((check) => { check.checked = false; });
+        document.querySelectorAll(".answer-button.selected").forEach((button) => {
+          button.classList.remove("selected");
+          button.setAttribute("aria-pressed", "false");
+        });
+        document.querySelectorAll("[data-note]").forEach((note) => { note.value = ""; });
         updateProgress();
         try {
           localStorage.removeItem(storageKey);
@@ -490,6 +1266,55 @@
           console.warn("Checklistvoortgang kon niet worden gewist.", error);
         }
       });
+
+      document.querySelector("#print-page").addEventListener("click", () => window.print());
+
+      document.querySelector("#next-question").addEventListener("click", () => {
+        const next = checks.find((check) => !check.checked);
+        if (!next) {
+          document.querySelector(".closing").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        const question = next.closest(".question");
+        document.querySelectorAll(".question.is-active").forEach((item) => item.classList.remove("is-active"));
+        question.classList.add("is-active");
+        question.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      questionSearch.addEventListener("input", updateQuestionVisibility);
+      filterButton.addEventListener("click", () => {
+        unreviewedOnly = !unreviewedOnly;
+        filterButton.setAttribute("aria-pressed", String(unreviewedOnly));
+        filterButton.textContent = unreviewedOnly
+          ? "Toon alle aandachtspunten"
+          : "Toon alleen niet-besproken punten";
+        updateQuestionVisibility();
+      });
+
+      const navLinks = [...document.querySelectorAll("nav a")];
+      const sections = [...document.querySelectorAll(".section")];
+      function updateActiveSection() {
+        const marker = window.innerHeight * .32;
+        const activeSection = sections
+          .filter((section) => section.getBoundingClientRect().top <= marker)
+          .at(-1);
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", Boolean(activeSection) && link.hash === "#" + activeSection.id);
+        });
+      }
+      window.addEventListener("scroll", updateActiveSection, { passive: true });
+      window.addEventListener("resize", updateActiveSection);
+      updateActiveSection();
+
+      const readingProgress = document.querySelector("#reading-progress");
+      function updateReadingProgress() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        readingProgress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
+      }
+      window.addEventListener("scroll", updateReadingProgress, { passive: true });
+      updateReadingProgress();
+
     </script>
   </body>
 </html>
