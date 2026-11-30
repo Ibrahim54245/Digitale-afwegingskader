@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#202124">
+    <meta name="theme-color" content="#CC0033">
     <meta
       name="description"
       content="Een praktisch afwegingskader om mogelijke kennisveiligheidsrisico's bij internationale samenwerking te bespreken."
@@ -12,13 +12,13 @@
     <style>
       :root {
         color-scheme: light;
-        --paper: #efeeec;
+        --paper: #f2f2f2;
         --surface: #ffffff;
         --ink: #202124;
-        --muted: #61656a;
-        --red: #c40032;
-        --soft: #e4e2e0;
-        --line: #d1cfcd;
+        --muted: #5f6368;
+        --red: #CC0033;
+        --soft: #e6e6e6;
+        --line: #d6d6d6;
         --serif: Georgia, "Times New Roman", serif;
         --sans: "Segoe UI", Arial, sans-serif;
         font-family: var(--sans);
@@ -38,7 +38,7 @@
       }
 
       a { color: var(--red); text-decoration-thickness: .08em; text-underline-offset: .15em; }
-      a:hover { color: #8f0025; }
+      a:hover { color: #a30029; }
       a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
         outline: 3px solid var(--red);
         outline-offset: 3px;
@@ -133,7 +133,7 @@
         margin: 2rem 0 2.25rem;
         padding: clamp(2.5rem, 5vw, 4rem);
         border-radius: 3px;
-        background: #202124;
+        background: var(--ink);
         color: white;
         box-shadow: 0 18px 48px rgba(32, 33, 36, .12);
       }
@@ -171,12 +171,12 @@
         line-height: .9;
       }
       .hero-metric-label {
-        color: #e4e5e5;
+        color: #e5e5e5;
         font-size: .88rem;
         font-weight: 650;
         line-height: 1.4;
       }
-      .hero-summary p { margin: 0; color: #c5c7c9; font-size: .85rem; line-height: 1.55; }
+      .hero-summary p { margin: 0; color: #c8c8c8; font-size: .85rem; line-height: 1.55; }
       .hero-summary strong { color: #fff; }
       @keyframes hero-enter {
         from { opacity: 0; transform: translateY(12px); }
@@ -191,7 +191,7 @@
         letter-spacing: .12em;
         text-transform: uppercase;
       }
-      .hero .eyebrow { color: #e3e4e5; }
+      .hero .eyebrow { color: #e5e5e5; }
       .hero .eyebrow::before {
         content: "";
         display: inline-block;
@@ -212,7 +212,7 @@
       }
       .hero-lede {
         max-width: 620px;
-        color: #e7e7e3;
+        color: #e7e7e7;
         font-family: var(--serif);
         font-size: clamp(1.15rem, 2vw, 1.4rem);
         line-height: 1.5;
@@ -252,7 +252,7 @@
         font-weight: 700;
       }
       progress { width: 100%; height: .65rem; accent-color: var(--red); }
-      progress::-webkit-progress-bar { background: #d8d6d4; }
+      progress::-webkit-progress-bar { background: #dedede; }
       progress::-webkit-progress-value { background: var(--red); transition: width .35s ease; }
       progress::-moz-progress-bar { background: var(--red); transition: width .35s ease; }
       .progress-note { margin: .55rem 0 0; color: var(--muted); font-family: var(--sans); font-size: .75rem; }
@@ -276,7 +276,7 @@
       }
       .assessment-status.in-progress .status-dot {
         background: var(--red);
-        box-shadow: 0 0 0 5px rgba(196, 0, 50, .08);
+        box-shadow: 0 0 0 5px rgba(204, 0, 51, .1);
       }
       .assessment-status.complete .status-dot {
         background: var(--ink);
@@ -303,7 +303,7 @@
       .action-button {
         min-height: 2.25rem;
         padding: .45rem .75rem;
-        border: 1px solid #c8cbcc;
+        border: 1px solid #c9cdd1;
         background: white;
         color: var(--ink);
         cursor: pointer;
@@ -317,17 +317,17 @@
         box-shadow: 0 4px 12px rgba(32, 33, 36, .08);
       }
       .action-button#next-question { border-color: var(--red); background: var(--red); color: white; }
-      .action-button#next-question:hover { border-color: #a5002a; background: #a5002a; }
+      .action-button#next-question:hover { border-color: #a30029; background: #a30029; }
       .action-button#toggle-unreviewed[aria-pressed="true"] {
         border-color: var(--red);
-        background: #fbf0f3;
+        background: #fce8ee;
         color: #8f0025;
       }
       .question-search {
         width: 100%;
         margin-top: 1rem;
         padding: .65rem .75rem;
-        border: 1px solid #c8cbcc;
+        border: 1px solid #c9cdd1;
         border-radius: 2px;
         background: white;
         font: 400 .85rem var(--sans);
@@ -346,7 +346,7 @@
         border-color: var(--red);
         box-shadow: inset 5px 0 0 var(--red), 0 12px 32px rgba(29, 31, 34, .08);
       }
-      .question.is-complete .question-prompt { background: #e6e4e2; }
+      .question.is-complete .question-prompt { background: #e6e6e6; }
       nav a.active { border-bottom: 2px solid var(--red); color: var(--ink); }
 
       .student-guide { margin: 0 0 4.5rem; }
@@ -395,7 +395,7 @@
         margin-top: .85rem;
         padding: 1rem 1.2rem;
         border-left: 4px solid var(--ink);
-        background: #e4e2e0;
+        background: #e6e6e6;
         color: var(--ink);
         font-size: .84rem;
       }
@@ -463,7 +463,7 @@
       }
       .topic-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: .75rem;
       }
       .topic-card {
@@ -481,7 +481,7 @@
       }
       .topic-card:hover {
         transform: translateY(-4px);
-        border-color: #b7a3a8;
+        border-color: #b8b8b8;
         border-top-color: var(--red);
         color: var(--ink);
         box-shadow: 0 16px 30px rgba(32, 33, 36, .1);
@@ -524,15 +524,15 @@
         padding: .2rem .5rem;
         border: 1px solid var(--line);
         border-radius: 999px;
-        background: #f2f1ef;
+        background: #f3f3f3;
         color: var(--muted);
         font-size: .65rem;
         font-weight: 750;
         line-height: 1.3;
       }
       .topic-status[data-state="in-progress"] {
-        border-color: #e5b7c3;
-        background: #fbf0f3;
+        border-color: #e7a9ba;
+        background: #fce8ee;
         color: #8f0025;
       }
       .topic-status[data-state="complete"] {
@@ -545,7 +545,7 @@
         height: 4px;
         margin-top: auto;
         overflow: hidden;
-        background: #e2e0de;
+        background: #e2e2e2;
       }
       .topic-track span {
         display: block;
@@ -594,18 +594,18 @@
       }
       .question:hover {
         transform: translateY(-2px);
-        border-color: #b8bbbd;
+        border-color: #b8b8b8;
         box-shadow: 0 14px 34px rgba(29, 31, 34, .08);
       }
       .question:hover .question-id { border-color: var(--red); }
-      .question-prompt { display: flex; align-items: flex-start; gap: .85rem; padding: 1.35rem; background: #f2f1ef; }
+      .question-prompt { display: flex; align-items: flex-start; gap: .85rem; padding: 1.35rem; background: #f3f3f3; }
       .question-id {
         flex: 0 0 auto;
         display: grid;
         width: 2.15rem;
         height: 2.15rem;
         place-items: center;
-        border: 1px solid #c9c7c5;
+        border: 1px solid #c9c9c9;
         border-radius: 50%;
         background: white;
         color: var(--ink);
@@ -634,12 +634,12 @@
       .question-info p:last-child { margin-bottom: 0; }
       .question-info ul { margin: .4rem 0; padding-left: 1.2rem; }
       .question-info li + li { margin-top: .35rem; }
-      .question-info.peach { background: #f7f6f4; }
-      .question-info.teal { background: #eeedeb; }
+      .question-info.peach { background: #f7f7f7; }
+      .question-info.teal { background: #ededed; }
       .info-title {
         margin: 0 0 .6rem;
         padding-bottom: .55rem;
-        border-bottom: 1px solid #d9dbdc;
+        border-bottom: 1px solid #d9d9d9;
         font-family: var(--sans);
         font-size: .9rem;
         font-weight: 750;
@@ -648,6 +648,20 @@
       .question-info summary { color: var(--red); cursor: pointer; font-family: var(--sans); font-size: .82rem; font-weight: 700; }
       .question-info details[open] summary { margin-bottom: .2rem; }
       .question-info details p { margin: .55rem 0 0; font-size: .91rem; }
+      .criteria-group { margin-top: 2rem; }
+      .criteria-group h3 {
+        margin-bottom: .75rem;
+        padding-left: .75rem;
+        border-left: 4px solid var(--red);
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        font-weight: 600;
+      }
+      .criteria-intro {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: .88rem;
+      }
 
       .review {
         display: flex;
@@ -656,7 +670,7 @@
         flex-wrap: wrap;
         padding: .7rem 1.25rem;
         border-top: 1px solid var(--line);
-        background: #f2f1ef;
+        background: #f3f3f3;
         color: var(--muted);
         font-family: var(--sans);
         font-size: .77rem;
@@ -671,7 +685,7 @@
       .answer-button {
         min-width: 58px;
         padding: .42rem .55rem;
-        border: 1px solid #cfd2d3;
+        border: 1px solid #c9cdd1;
         background: white;
         color: var(--ink);
         cursor: pointer;
@@ -684,24 +698,56 @@
         color: white;
       }
       .answer-button[data-answer="yes"].selected { background: var(--red); border-color: var(--red); }
-      .answer-button[data-answer="unknown"].selected { background: #777a7d; border-color: #777a7d; }
+      .answer-button[data-answer="unknown"].selected { background: #70757a; border-color: #70757a; }
+      .answer-button[data-answer="green"].selected { background: #276b43; border-color: #276b43; color: white; }
+      .answer-button[data-answer="amber"].selected { background: #8a4b00; border-color: #8a4b00; color: white; }
+      .answer-button[data-answer="red"].selected { background: #b00020; border-color: #b00020; color: white; }
+      .answer-button[data-answer="na"].selected { background: #70757a; border-color: #70757a; color: white; }
       .question-note {
         width: 100%;
         min-height: 4.2rem;
         margin-top: .15rem;
         padding: .55rem .65rem;
         resize: vertical;
-        border: 1px solid #c8cbcc;
+        border: 1px solid #c9cdd1;
         background: #fff;
         font: 400 .82rem var(--sans);
       }
+
+      .assessment-result {
+        margin: 0 0 2.5rem;
+        padding: clamp(1.3rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--red);
+        background: var(--surface);
+        box-shadow: 0 12px 32px rgba(29, 31, 34, .06);
+      }
+      .assessment-result[hidden] { display: none; }
+      .assessment-result .eyebrow { margin-bottom: .35rem; }
+      .assessment-result h2 { margin-bottom: .65rem; }
+      .assessment-result > p { max-width: 800px; }
+      .assessment-result-list { margin: .8rem 0 1.1rem; padding-left: 1.2rem; }
+      .assessment-result-list li + li { margin-top: .4rem; }
+      .assessment-result-advice {
+        padding: 1rem 1.2rem;
+        border-left: 4px solid var(--ink);
+        background: #f3f3f3;
+      }
+      .assessment-result-advice h3 {
+        margin: 0 0 .65rem;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+      }
+      .assessment-result-advice p { margin: 0; }
+      .assessment-guidance { margin: .8rem 0 0; padding-left: 1.2rem; }
+      .assessment-guidance li + li { margin-top: .45rem; }
 
       .closing {
         margin: 0 0 5rem;
         padding: clamp(1.4rem, 4vw, 2.3rem);
         border: 0;
         border-left: 5px solid var(--red);
-        background: #e4e2e0;
+        background: #e6e6e6;
       }
       .closing h2 { margin-bottom: .5rem; }
       .closing p:last-child { margin: 0; }
@@ -807,6 +853,7 @@
           <a href="#financiering">3 · Financiering</a>
           <a href="#kernwaarden">4 · Kernwaarden</a>
           <a href="#overige-risicos">5 · Overige risico's</a>
+          <a href="#maatschappelijke-verantwoordelijkheid">6 · ESG & waarden</a>
         </nav>
       </div>
     </header>
@@ -820,10 +867,10 @@
         </div>
         <aside class="hero-summary" aria-label="Overzicht van het afwegingskader">
           <div class="hero-metric">
-            <span class="hero-metric-number">12</span>
-            <span class="hero-metric-label">aandachtspunten<br>in vijf thema's</span>
+            <span class="hero-metric-number">33</span>
+            <span class="hero-metric-label">aandachtspunten<br>in zes thema's</span>
           </div>
-          <p><strong>Geen risicoscore.</strong><br>Gebruik de vragen als startpunt voor een zorgvuldig gesprek.</p>
+          <p><strong>Twee aparte beoordelingen.</strong><br>Gebruik ze als startpunt voor een zorgvuldig gesprek, niet als gezamenlijk besluit.</p>
         </aside>
       </header>
 
@@ -834,9 +881,9 @@
           <p><strong>Is een of meer scenario's van toepassing, of heb je vragen over je voorgenomen samenwerking? Neem contact op met de onderzoeksondersteuning voor kennisveiligheid binnen je eigen faculteit.</strong></p>
         </div>
         <aside class="progress-card" aria-label="Voortgang checklist">
-          <div class="progress-label"><span>Besproken aandachtspunten</span><span id="progress-count">0 / 12</span></div>
-          <progress id="progress" value="0" max="12" aria-label="Voortgang besproken aandachtspunten">0</progress>
-          <p class="progress-note">Vink een punt aan zodra je het hebt besproken. Dit is geen risicoscore.</p>
+          <div class="progress-label"><span>Afgeronde aandachtspunten</span><span id="progress-count">0 / 33</span></div>
+          <progress id="progress" value="0" max="33" aria-label="Voortgang besproken aandachtspunten">0</progress>
+          <p class="progress-note">Vink een punt aan zodra je het hebt besproken. Dit aantal is alleen voortgang.</p>
           <div class="assessment-status" id="assessment-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span>Nog niet gestart</span></div>
           <input class="question-search" id="question-search" type="search" placeholder="Zoek een aandachtspunt..." aria-label="Zoek een aandachtspunt">
           <div class="filter-row">
@@ -870,7 +917,7 @@
           <article class="student-guide-card">
             <span class="student-guide-step">02 · Tijdens het invullen</span>
             <h3>Twijfel is een antwoord</h3>
-            <p>Kies <strong>Onbekend</strong> als je iets niet kunt nagaan. Noteer wat je nog wilt vragen of controleren; je hoeft geen risico-inschatting te maken of zelf conclusies te trekken.</p>
+            <p>Kies <strong>Onbekend</strong> bij een kennisveiligheidsvraag. Gebruik in de ESG- en waardencheck <strong>Twijfel</strong> of <strong>N.v.t.</strong> als dat beter past. Noteer wat je nog wilt vragen; je hoeft niet zelf een definitief oordeel te vellen.</p>
           </article>
           <article class="student-guide-card">
             <span class="student-guide-step">03 · Bij vragen</span>
@@ -914,6 +961,10 @@
             <summary>Academische vrijheid</summary>
             <p>De ruimte om onderzoeksvragen te stellen, onderzoek uit te voeren, resultaten te bespreken en te publiceren zonder ongepaste druk. Een score, zoals op de <a href="https://academic-freedom-index.net/" target="_blank" rel="noopener noreferrer">Academic Freedom Index</a>, is een signaal om mee te wegen en geen oordeel over een individuele onderzoeker of samenwerking.</p>
           </details>
+          <details class="glossary-item">
+            <summary>ESG</summary>
+            <p>Environmental, Social and Governance: milieu, sociale verantwoordelijkheid en goed bestuur. De vragen helpen om deze onderwerpen te bespreken; ze vervangen geen onderbouwde beoordeling of advies.</p>
+          </details>
         </div>
       </section>
 
@@ -921,7 +972,7 @@
         <div class="topic-overview-heading">
           <div>
             <p class="eyebrow">In één oogopslag</p>
-            <h2 id="topic-overview-title">Vijf thema's. Twaalf aandachtspunten.</h2>
+            <h2 id="topic-overview-title">Zes thema's. Drieëndertig aandachtspunten.</h2>
           </div>
           <p>Kies een thema om direct naar de vragen te gaan. Je voortgang wordt per thema bijgehouden.</p>
         </div>
@@ -958,6 +1009,13 @@
             <div class="topic-card-top"><span class="topic-number">05</span><span class="topic-count" data-topic-count></span></div>
             <h3>Overige risico's</h3>
             <p>Aanvullende aandachtspunten</p>
+            <span class="topic-status" data-topic-status></span>
+            <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
+          </a>
+          <a class="topic-card" href="#maatschappelijke-verantwoordelijkheid" data-topic="maatschappelijke-verantwoordelijkheid">
+            <div class="topic-card-top"><span class="topic-number">06</span><span class="topic-count" data-topic-count></span></div>
+            <h3>ESG & waarden</h3>
+            <p>Milieu, mens, bestuur en HR-waarden</p>
             <span class="topic-status" data-topic-status></span>
             <span class="topic-track" aria-hidden="true"><span data-topic-bar></span></span>
           </a>
@@ -1093,6 +1151,159 @@
         </div>
       </section>
 
+      <section class="section" id="maatschappelijke-verantwoordelijkheid">
+        <div class="section-heading"><span class="section-number">06</span><h2>ESG & Hogeschool Rotterdam-waarden</h2></div>
+        <p class="criteria-intro">Beoordeel de partner op basis van beschikbare informatie. Groen = ja; Oranje = twijfel, licht toe; Rood = nee, licht toe; N.v.t. = niet van toepassing. Voeg waar nuttig een korte toelichting of verwijzing naar openbare informatie toe.</p>
+
+        <div class="criteria-group" data-assessment-group="Milieuverantwoordelijkheid">
+          <h3>Milieuverantwoordelijkheid</h3>
+          <div class="question-list">
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6a</span><p>Heeft de partner meetbare doelen voor CO₂-reductie die aansluiten bij het Klimaatakkoord van Parijs?</p></div>
+              <div class="question-info"><p>Denk aan concrete doelstellingen en openbare voortgangsrapportage.</p></div>
+              <div class="review"><input id="review-6a" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6a">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6b</span><p>Past de partner circulaire of natuurvriendelijke principes toe?</p></div>
+              <div class="question-info"><p>Bijvoorbeeld in de inkoop, het gebruik van materialen of de inrichting van activiteiten.</p></div>
+              <div class="review"><input id="review-6b" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6b">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6c</span><p>Rapporteert de partner open over de milieu-impact van haar activiteiten?</p></div>
+              <div class="question-info"><p>Zoek bijvoorbeeld naar een publiek milieu-, MVO- of ESG-verslag.</p></div>
+              <div class="review"><input id="review-6c" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6c">Beoordeeld</label></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="criteria-group" data-assessment-group="Sociale verantwoordelijkheid">
+          <h3>Sociale verantwoordelijkheid</h3>
+          <div class="question-list">
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6d</span><p>Respecteert de partner mensenrechten en eerlijke arbeidsomstandigheden, waaronder relevante ILO-normen?</p></div>
+              <div class="question-info"><p>Baseer je oordeel waar mogelijk op openbare beleidsstukken en betrouwbare bronnen.</p></div>
+              <div class="review"><input id="review-6d" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6d">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6e</span><p>Bevordert de partner een veilige, inclusieve en diverse werkomgeving?</p></div>
+              <div class="question-info"><p>Kijk naar beleid en aantoonbare aandacht voor sociale veiligheid en gelijke behandeling.</p></div>
+              <div class="review"><input id="review-6e" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6e">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6f</span><p>Waarborgt de partner wetenschappelijke integriteit en kennisveiligheid?</p></div>
+              <div class="question-info"><p>Denk aan verantwoord onderzoek, omgang met data en bescherming tegen ongewenste kennisoverdracht.</p></div>
+              <div class="review"><input id="review-6f" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6f">Beoordeeld</label></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="criteria-group" data-assessment-group="Goed bestuur">
+          <h3>Goed bestuur</h3>
+          <div class="question-list">
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6g</span><p>Is de context van de partner vrij van aanwijzingen voor dreigende, ernstige of systematische ESG-schendingen?</p></div>
+              <div class="question-info"><p>Bij twijfel: noteer wat je niet kunt vaststellen en bespreek betrouwbare, gezaghebbende bronnen met je begeleider.</p></div>
+              <div class="review"><input id="review-6g" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6g">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6h</span><p>Komt de partner niet voor op een toepasselijke internationale sanctielijst?</p></div>
+              <div class="question-info"><p>Controleer mogelijke overeenkomsten zorgvuldig en vraag advies bij twijfel; een naamsmatch alleen is geen definitieve beoordeling.</p></div>
+              <div class="review"><input id="review-6h" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6h">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6i</span><p>Handelt de partner volgens ethische principes die passen bij de waarden van Hogeschool Rotterdam?</p></div>
+              <div class="question-info"><p>Beschrijf zo nodig welke waarden of praktijken je beoordeling ondersteunen.</p></div>
+              <div class="review"><input id="review-6i" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6i">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6j</span><p>Heeft de partner een transparante bestuursstructuur?</p></div>
+              <div class="question-info"><p>Overweeg of duidelijk is wie besluiten neemt en hoe verantwoordelijkheden worden belegd.</p></div>
+              <div class="review"><input id="review-6j" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6j">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6k</span><p>Neemt de partner actief maatregelen om corruptie en omkoping te voorkomen?</p></div>
+              <div class="question-info"><p>Zoek naar een gedragscode, preventiebeleid en een duidelijk meldproces.</p></div>
+              <div class="review"><input id="review-6k" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6k">Beoordeeld</label></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="criteria-group" data-assessment-group="Hogeschool Rotterdam-waarden">
+          <h3>Waarden van Hogeschool Rotterdam</h3>
+          <div class="question-list">
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6l</span><p>Toont de partner veerkracht, met een langetermijnvisie en het vermogen zich aan te passen?</p></div>
+              <div class="question-info"><p>Onderbouw je antwoord waar mogelijk met concrete voorbeelden of openbare informatie.</p></div>
+              <div class="review"><input id="review-6l" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6l">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6m</span><p>Handelt de partner rechtvaardig, met aandacht voor gelijke kansen en eerlijke verhoudingen?</p></div>
+              <div class="question-info"><p>Neem zowel formeel beleid als beschikbare informatie over de praktijk mee.</p></div>
+              <div class="review"><input id="review-6m" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6m">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6n</span><p>Werkt de partner vanuit verbondenheid, maatschappelijke betrokkenheid en samenwerking?</p></div>
+              <div class="question-info"><p>Denk aan de manier waarop de partner samenwerkt met betrokken gemeenschappen en andere partijen.</p></div>
+              <div class="review"><input id="review-6n" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6n">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6o</span><p>Neemt de partner verantwoordelijkheid door transparant, ethisch en op maatschappelijke impact gericht te handelen?</p></div>
+              <div class="question-info"><p>Gebruik waar mogelijk concrete voorbeelden van verantwoording en impact.</p></div>
+              <div class="review"><input id="review-6o" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6o">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6p</span><p>Draagt de samenwerking voldoende bij aan de maatschappelijke opgaven van Hogeschool Rotterdam?</p></div>
+              <div class="question-info"><p>Maak concreet welke opgaven de samenwerking ondersteunt en voor wie de opbrengst bedoeld is.</p></div>
+              <div class="review"><input id="review-6p" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6p">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6q</span><p>Speelt de partner geen negatieve rol in een mogelijk polariserend maatschappelijk debat?</p></div>
+              <div class="question-info"><p>Beoordeel de context zorgvuldig en op basis van concrete, betrouwbare informatie.</p></div>
+              <div class="review"><input id="review-6q" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6q">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6r</span><p>Draagt de partner bij aan de goede naam van Hogeschool Rotterdam?</p></div>
+              <div class="question-info"><p>Overweeg reputatie- en ethische aandachtspunten in relatie tot de doelen en publieke verantwoordelijkheid van de hogeschool.</p></div>
+              <div class="review"><input id="review-6r" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6r">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6s</span><p>Kan de hogeronderwijsgemeenschap van de partner voldoende opereren volgens de bijbehorende waarden en academische vrijheid?</p></div>
+              <div class="question-info"><p>Neem dit punt mee als de partner in het hoger onderwijs actief is. De bestaande vraag over academische vrijheid kan hierbij als aanvullende indicator dienen.</p></div>
+              <div class="review"><input id="review-6s" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6s">Beoordeeld</label></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="criteria-group" data-assessment-group="Verdieping op activiteit en partner">
+          <h3>Verdieping op activiteit en partner</h3>
+          <p class="criteria-intro">Deze vragen kunnen nader onderzoek vragen. Bespreek je onderbouwing met je begeleider en gebruik betrouwbare, gezaghebbende bronnen.</p>
+          <div class="question-list">
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6t</span><p>Is aannemelijk dat de geplande activiteiten niet bijdragen aan ernstige of systematische ESG-schendingen?</p></div>
+              <div class="question-info"><p>Neem mee wat er in het kader van de samenwerking wordt gedaan en hoe dit zich verhoudt tot de mogelijke gevolgen.</p></div>
+              <div class="review"><input id="review-6t" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6t">Beoordeeld</label></div>
+            </article>
+            <article class="question">
+              <div class="question-prompt"><span class="question-id">6u</span><p>Zijn er geen aanwijzingen dat de partner direct of indirect betrokken is bij ernstige of systematische ESG-schendingen?</p></div>
+              <div class="question-info"><p>Overweeg de staat van dienst, het formele en informele beleid en de autonomie van de partner; baseer je niet alleen op één bron.</p></div>
+              <div class="review"><input id="review-6u" type="checkbox" data-review data-answer-type="quickscan"><label for="review-6u">Beoordeeld</label></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="assessment-result" id="assessment-result" hidden aria-labelledby="assessment-result-title" aria-live="polite">
+        <p class="eyebrow">Jouw bespreekoverzicht</p>
+        <h2 id="assessment-result-title">Wat betekenen je antwoorden?</h2>
+        <p id="result-summary"></p>
+        <ul class="assessment-result-list" id="result-details"></ul>
+        <div class="assessment-result-advice">
+          <h3>Vervolgstappen op basis van je antwoorden</h3>
+          <p id="result-advice"></p>
+          <ul class="assessment-guidance" id="result-guidance"></ul>
+        </div>
+      </section>
+
       <aside class="closing">
         <p class="eyebrow">Blijf evalueren</p>
         <h2>Een samenwerking kan veranderen</h2>
@@ -1110,6 +1321,11 @@
       const filterButton = document.querySelector("#toggle-unreviewed");
       const visibleCount = document.querySelector("#visible-count");
       const questions = [...document.querySelectorAll(".question")];
+      const resultPanel = document.querySelector("#assessment-result");
+      const resultSummary = document.querySelector("#result-summary");
+      const resultDetails = document.querySelector("#result-details");
+      const resultAdvice = document.querySelector("#result-advice");
+      const resultGuidance = document.querySelector("#result-guidance");
       let unreviewedOnly = false;
 
       function updateQuestionVisibility() {
@@ -1128,6 +1344,7 @@
 
       function updateProgress() {
         const completed = checks.filter((check) => check.checked).length;
+        progress.max = checks.length;
         progress.value = completed;
         count.textContent = `${completed} / ${checks.length}`;
         const status = document.querySelector("#assessment-status");
@@ -1163,6 +1380,191 @@
             `${topicChecks.length ? (topicCompleted / topicChecks.length) * 100 : 0}%`;
         });
         updateQuestionVisibility();
+        updateAssessmentResult();
+      }
+
+      function updateAssessmentResult() {
+        const complete = checks.every((check) => check.checked);
+        resultPanel.hidden = !complete;
+        if (!complete) return;
+
+        const answered = checks.map((check) => ({
+          check,
+          answer: check.closest(".review").querySelector(".answer-button.selected")?.dataset.answer
+        }));
+        const securityChecks = checks.filter((check) => check.dataset.answerType !== "quickscan");
+        const quickscanChecks = checks.filter((check) => check.dataset.answerType === "quickscan");
+        const securityAnswers = answered.filter((item) => item.check.dataset.answerType !== "quickscan");
+        const quickscanAnswers = answered.filter((item) => item.check.dataset.answerType === "quickscan");
+        const yes = securityAnswers.filter((item) => item.answer === "yes");
+        const no = securityAnswers.filter((item) => item.answer === "no");
+        const unknown = securityAnswers.filter((item) => item.answer === "unknown");
+        const securityUnanswered = securityAnswers.filter((item) => !item.answer);
+        const green = quickscanAnswers.filter((item) => item.answer === "green");
+        const amber = quickscanAnswers.filter((item) => item.answer === "amber");
+        const red = quickscanAnswers.filter((item) => item.answer === "red");
+        const notApplicable = quickscanAnswers.filter((item) => item.answer === "na");
+        const quickscanUnanswered = quickscanAnswers.filter((item) => !item.answer);
+        resultSummary.textContent =
+          `Kennisveiligheid (${securityChecks.length}): ${yes.length} Ja-aandachtspunten, ${no.length} Nee, ` +
+          `${unknown.length} Onbekend, ${securityUnanswered.length} zonder antwoord. ` +
+          `ESG & waarden (${quickscanChecks.length}): ${green.length} Groen, ${amber.length} Twijfel, ` +
+          `${red.length} Rood, ${notApplicable.length} N.v.t., ${quickscanUnanswered.length} zonder antwoord. ` +
+          `Dit zijn aparte uitkomsten, geen gezamenlijke risicoscore of formele goedkeuring.`;
+
+        resultDetails.replaceChildren();
+        document.querySelectorAll(".section").forEach((section) => {
+          const sectionChecks = [...section.querySelectorAll("[data-review]")];
+          const sectionYes = yes.filter((item) => sectionChecks.includes(item.check));
+          if (!sectionYes.length) return;
+          const title = section.querySelector(".section-heading h2").textContent;
+          const ids = sectionYes.map((item) =>
+            item.check.closest(".question").querySelector(".question-id").textContent
+          );
+          const item = document.createElement("li");
+          item.textContent =
+            `${sectionYes.length} van ${sectionChecks.length} aandachtspunten bij ${title} zijn Ja (${ids.join(", ")}).`;
+          resultDetails.appendChild(item);
+        });
+
+        for (const group of document.querySelectorAll("[data-assessment-group]")) {
+          const groupAnswers = quickscanAnswers.filter((item) =>
+            group.contains(item.check)
+          );
+          const groupAmber = groupAnswers.filter((item) => item.answer === "amber");
+          const groupRed = groupAnswers.filter((item) => item.answer === "red");
+          if (!groupAmber.length && !groupRed.length) continue;
+          const parts = [];
+          if (groupAmber.length) {
+            parts.push(`Twijfel: ${groupAmber.map((item) => item.check.id.replace("review-", "")).join(", ")}`);
+          }
+          if (groupRed.length) {
+            parts.push(`Rood: ${groupRed.map((item) => item.check.id.replace("review-", "")).join(", ")}`);
+          }
+          const item = document.createElement("li");
+          item.textContent = `${group.dataset.assessmentGroup}: ${parts.join("; ")}.`;
+          resultDetails.appendChild(item);
+        }
+
+        if (unknown.length) {
+          const ids = unknown.map((item) =>
+            item.check.closest(".question").querySelector(".question-id").textContent
+          );
+          const item = document.createElement("li");
+          item.textContent = `Nog uit te zoeken: ${ids.join(", ")} (Onbekend).`;
+          resultDetails.appendChild(item);
+        }
+        if (securityUnanswered.length || quickscanUnanswered.length) {
+          const unanswered = [...securityUnanswered, ...quickscanUnanswered];
+          const ids = unanswered.map((item) =>
+            item.check.closest(".question").querySelector(".question-id").textContent
+          );
+          const item = document.createElement("li");
+          item.textContent = `Nog geen antwoord gekozen: ${ids.join(", ")}.`;
+          resultDetails.appendChild(item);
+        }
+        if (!amber.length && !red.length && !quickscanUnanswered.length) {
+          const item = document.createElement("li");
+          item.textContent = green.length
+            ? "Alle beoordeelbare ESG- en waardencriteria zijn Groen."
+            : "Alle ESG- en waardencriteria zijn als N.v.t. aangemerkt; hiervoor geeft de QuickScan geen uitkomst.";
+          resultDetails.appendChild(item);
+        }
+        if (!resultDetails.children.length) {
+          const item = document.createElement("li");
+          item.textContent = "Geen Ja-aandachtspunten bij kennisveiligheid gemarkeerd.";
+          resultDetails.appendChild(item);
+        }
+
+        const advice = [];
+        if (yes.length) {
+          advice.push(
+            "Bespreek de Ja-punten met je begeleider of docent en de facultaire onderzoeksondersteuning voor kennisveiligheid. Een Ja betekent niet automatisch dat samenwerking niet kan doorgaan."
+          );
+        } else {
+          advice.push(
+            "Er zijn geen Ja-aandachtspunten bij kennisveiligheid gemarkeerd. Dat is geen garantie dat er geen risico's zijn; bespreek de context en vraag advies als je twijfelt."
+          );
+        }
+        if (unknown.length) {
+          advice.push("Behandel Onbekend als een open vraag, niet als Nee, en zoek dit samen met je begeleider uit.");
+        }
+        if (securityUnanswered.length || quickscanUnanswered.length) {
+          advice.push("Kies voor de overige punten een antwoord om beide overzichten compleet te maken.");
+        }
+        if (red.length) {
+          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten wijst één of meer Rood-antwoorden op hoog risico; bespreek de mogelijkheid van samenwerking met een directeur. Dit is geen automatische beslissing.");
+        } else if (amber.length) {
+          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten wijzen één of meer Twijfel-antwoorden zonder Rood op laag tot middelhoog risico; bespreek de uitkomst met je leidinggevende.");
+        } else if (!quickscanUnanswered.length && green.length) {
+          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten betekenen uitsluitend Groene antwoorden op de beoordeelbare criteria een indicatie van nihil risico. Dit vervangt het vervolgproces of een formeel besluit niet.");
+        } else if (!quickscanUnanswered.length && !green.length) {
+          advice.push("Bespreek met je begeleider of de ESG- en waardencriteria van toepassing zijn; alleen N.v.t.-antwoorden geven geen QuickScan-uitkomst.");
+        }
+        resultAdvice.textContent = advice.join(" ");
+
+        const securityGuidance = {
+          "review-1a": "1a — Laat een mogelijke sanctielijstvermelding zorgvuldig controleren door de facultaire ondersteuning; een naamsmatch alleen is geen definitieve beoordeling.",
+          "review-1b": "1b — Laat de affiliatie en de actuele sanctieregels controleren voordat je afspraken maakt of kennis deelt.",
+          "review-1c": "1c — Bespreek welke werkzaamheden de partner voor een militaire organisatie uitvoert en welke toegang of resultaten de samenwerking omvat.",
+          "review-1d": "1d — Bespreek de aard en periode van de militaire werkzaamheden, en of die relevant zijn voor de geplande samenwerking.",
+          "review-1e": "1e — Vraag om een contextbeoordeling en bespreek passende waarborgen; beoordeel de partner niet uitsluitend op het land van herkomst.",
+          "review-2a": "2a — Vraag vóór het delen van goederen, software of technologie deskundig advies over mogelijke exportregels of vergunningen.",
+          "review-2b": "2b — Breng het mogelijke gebruik en de toegang van buitenlandse veiligheids- of militaire partijen in kaart en bespreek hoe kennis wordt gedeeld.",
+          "review-2c": "2c — Bespreek welke technologie, data of resultaten extra bescherming nodig kunnen hebben en hoe toegang en publicatie worden geregeld.",
+          "review-3a": "3a — Bekijk de financieringsbron en contractvoorwaarden op invloed op onderzoek, resultaten en publicatievrijheid.",
+          "review-4a": "4a — Bespreek het mogelijke gebruik van de onderzoeksresultaten, gevolgen voor mensenrechten en mogelijke waarborgen met je begeleider of ethiekondersteuning.",
+          "review-4b": "4b — Bespreek hoe academische vrijheid, onafhankelijke publicatie en veiligheid van betrokkenen worden beschermd; gebruik een indexscore niet als enige maatstaf.",
+          "review-5a": "5a — Leg het concrete aanvullende aandachtspunt en eventuele onderbouwing vast en bespreek mogelijke vervolgstappen met de facultaire ondersteuning."
+        };
+        resultGuidance.replaceChildren();
+        const guidanceItems = [];
+        yes.forEach(({ check }) => {
+          if (securityGuidance[check.id]) guidanceItems.push(securityGuidance[check.id]);
+        });
+
+        if (unknown.length) {
+          const ids = unknown.map((item) => item.check.id.replace("review-", ""));
+          guidanceItems.push(
+            `Onbekend (${ids.join(", ")}) — verifieer dit met betrouwbare bronnen of vraag je begeleider of facultaire ondersteuning om hulp.`
+          );
+        }
+
+        const quickscanGuidance = {
+          "Milieuverantwoordelijkheid": "Zoek concrete milieudoelen en openbare voortgangsinformatie, en noteer welke informatie nog ontbreekt.",
+          "Sociale verantwoordelijkheid": "Controleer beleid en beschikbare informatie over mensenrechten, arbeidsomstandigheden, sociale veiligheid en onderzoeksintegriteit.",
+          "Goed bestuur": "Verifieer sancties, bestuur en anticorruptiemaatregelen met betrouwbare bronnen; bespreek onduidelijkheden met deskundigen.",
+          "Hogeschool Rotterdam-waarden": "Beschrijf de maatschappelijke meerwaarde en mogelijke ethische of reputatievragen concreet en bespreek ze met je begeleider.",
+          "Verdieping op activiteit en partner": "Gebruik gezaghebbende bronnen om de context, de bijdrage van de activiteit en de betrokkenheid van de partner te onderzoeken."
+        };
+        document.querySelectorAll("[data-assessment-group]").forEach((group) => {
+          const groupAnswers = quickscanAnswers.filter((item) => group.contains(item.check));
+          const groupAmber = groupAnswers.filter((item) => item.answer === "amber");
+          const groupRed = groupAnswers.filter((item) => item.answer === "red");
+          if (!groupAmber.length && !groupRed.length) return;
+          const issues = [];
+          if (groupAmber.length) {
+            issues.push(`Twijfel (${groupAmber.map((item) => item.check.id.replace("review-", "")).join(", ")})`);
+          }
+          if (groupRed.length) {
+            issues.push(`Rood (${groupRed.map((item) => item.check.id.replace("review-", "")).join(", ")})`);
+          }
+          guidanceItems.push(
+            `${group.dataset.assessmentGroup} — ${issues.join(" en ")}: ${quickscanGuidance[group.dataset.assessmentGroup]}`
+          );
+        });
+
+        if (securityUnanswered.length || quickscanUnanswered.length) {
+          guidanceItems.push("Vul de ontbrekende antwoorden aan voordat je de uitkomst als compleet bespreekt.");
+        }
+        if (!guidanceItems.length) {
+          guidanceItems.push("Bewaar waar mogelijk de onderbouwing van je antwoorden en bespreek nieuwe informatie of twijfel met je begeleider.");
+        }
+        guidanceItems.forEach((text) => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          resultGuidance.appendChild(item);
+        });
       }
 
       checks.forEach((check) => {
@@ -1170,9 +1572,17 @@
         const options = document.createElement("div");
         options.className = "answer-options";
         options.setAttribute("role", "group");
-        options.setAttribute("aria-label", "Antwoord op " + check.id.replace("review-", ""));
 
-        [["yes", "Ja"], ["no", "Nee"], ["unknown", "Onbekend"]].forEach(([value, label]) => {
+        const answerOptions = check.dataset.answerType === "quickscan"
+          ? [["green", "Groen"], ["amber", "Twijfel"], ["red", "Rood"], ["na", "N.v.t."]]
+          : [["yes", "Ja"], ["no", "Nee"], ["unknown", "Onbekend"]];
+        options.setAttribute(
+          "aria-label",
+          check.dataset.answerType === "quickscan"
+            ? "QuickScan-beoordeling voor " + check.id.replace("review-", "")
+            : "Antwoord op " + check.id.replace("review-", "")
+        );
+        answerOptions.forEach(([value, label]) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "answer-button";
