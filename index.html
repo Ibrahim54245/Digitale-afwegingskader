@@ -728,6 +728,27 @@
       .assessment-result > p { max-width: 800px; }
       .assessment-result-list { margin: .8rem 0 1.1rem; padding-left: 1.2rem; }
       .assessment-result-list li + li { margin-top: .4rem; }
+      .result-outcomes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .85rem;
+        margin: 1rem 0;
+      }
+      .result-outcome {
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--muted);
+        background: #f3f3f3;
+      }
+      .result-outcome[data-tone="positive"] { border-left-color: #276b43; background: #edf6f0; }
+      .result-outcome[data-tone="attention"] { border-left-color: #8a4b00; background: #fff4e5; }
+      .result-outcome[data-tone="negative"] { border-left-color: #b00020; background: #fce8ee; }
+      .result-outcome h3 {
+        margin: 0 0 .45rem;
+        font-family: var(--serif);
+        font-size: 1.15rem;
+      }
+      .result-outcome p { margin: 0; font-size: .84rem; }
       .assessment-result-advice {
         padding: 1rem 1.2rem;
         border-left: 4px solid var(--ink);
@@ -741,6 +762,42 @@
       .assessment-result-advice p { margin: 0; }
       .assessment-guidance { margin: .8rem 0 0; padding-left: 1.2rem; }
       .assessment-guidance li + li { margin-top: .45rem; }
+      .answer-review {
+        margin-top: 1.2rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+      .answer-review h3 {
+        margin: 0 0 .65rem;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+      }
+      .answer-review-list {
+        display: grid;
+        gap: .55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .answer-review-item {
+        padding: .75rem .85rem;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .answer-review-item p { margin: .25rem 0 0; }
+      .answer-review-answer {
+        display: inline-block;
+        margin-left: .35rem;
+        padding: .08rem .45rem;
+        border-radius: 999px;
+        background: #ececec;
+        font-size: .78rem;
+        font-weight: 800;
+      }
+      .answer-review-note {
+        color: var(--muted);
+        font-size: .82rem;
+      }
 
       .closing {
         margin: 0 0 5rem;
@@ -786,6 +843,7 @@
         .hero-summary p { max-width: 250px; }
         .intro { grid-template-columns: 1fr; margin-bottom: 3rem; }
         .student-guide-grid { grid-template-columns: 1fr; }
+        .result-outcomes { grid-template-columns: 1fr; }
         .student-guide { margin-bottom: 3rem; }
         .glossary-grid { grid-template-columns: 1fr; }
         .glossary { margin-bottom: 3rem; }
@@ -1296,11 +1354,27 @@
         <p class="eyebrow">Jouw bespreekoverzicht</p>
         <h2 id="assessment-result-title">Wat betekenen je antwoorden?</h2>
         <p id="result-summary"></p>
+        <div class="result-outcomes" aria-label="Uitkomst per onderdeel">
+          <article class="result-outcome" id="security-outcome" data-tone="pending">
+            <p class="eyebrow">Kennisveiligheidsvragen</p>
+            <h3 id="security-outcome-title"></h3>
+            <p id="security-outcome-description"></p>
+          </article>
+          <article class="result-outcome" id="quickscan-outcome" data-tone="pending">
+            <p class="eyebrow">ESG- en waardencheck</p>
+            <h3 id="quickscan-outcome-title"></h3>
+            <p id="quickscan-outcome-description"></p>
+          </article>
+        </div>
         <ul class="assessment-result-list" id="result-details"></ul>
         <div class="assessment-result-advice">
           <h3>Vervolgstappen op basis van je antwoorden</h3>
           <p id="result-advice"></p>
           <ul class="assessment-guidance" id="result-guidance"></ul>
+        </div>
+        <div class="answer-review">
+          <h3>Jouw antwoorden bij elke vraag</h3>
+          <ul class="answer-review-list" id="answer-review-list"></ul>
         </div>
       </section>
 
@@ -1323,10 +1397,37 @@
       const questions = [...document.querySelectorAll(".question")];
       const resultPanel = document.querySelector("#assessment-result");
       const resultSummary = document.querySelector("#result-summary");
+      const securityOutcome = document.querySelector("#security-outcome");
+      const securityOutcomeTitle = document.querySelector("#security-outcome-title");
+      const securityOutcomeDescription = document.querySelector("#security-outcome-description");
+      const quickscanOutcome = document.querySelector("#quickscan-outcome");
+      const quickscanOutcomeTitle = document.querySelector("#quickscan-outcome-title");
+      const quickscanOutcomeDescription = document.querySelector("#quickscan-outcome-description");
       const resultDetails = document.querySelector("#result-details");
       const resultAdvice = document.querySelector("#result-advice");
       const resultGuidance = document.querySelector("#result-guidance");
+      const answerReviewList = document.querySelector("#answer-review-list");
       let unreviewedOnly = false;
+
+      function getQuestionInfo(check) {
+        const question = check.closest(".question");
+        return {
+          id: question.querySelector(".question-id").textContent.trim(),
+          text: question.querySelector(".question-prompt p").textContent.trim()
+        };
+      }
+
+      function getAnswerLabel(answer) {
+        return {
+          yes: "Ja",
+          no: "Nee",
+          unknown: "Onbekend",
+          green: "Groen",
+          amber: "Twijfel",
+          red: "Rood",
+          na: "N.v.t."
+        }[answer] || "Geen antwoord";
+      }
 
       function updateQuestionVisibility() {
         const term = questionSearch.value.trim().toLowerCase();
@@ -1412,18 +1513,74 @@
           `${red.length} Rood, ${notApplicable.length} N.v.t., ${quickscanUnanswered.length} zonder antwoord. ` +
           `Dit zijn aparte uitkomsten, geen gezamenlijke risicoscore of formele goedkeuring.`;
 
+        if (yes.length) {
+          securityOutcome.dataset.tone = "negative";
+          securityOutcomeTitle.textContent = unknown.length || securityUnanswered.length
+            ? "Negatieve signalen en open vragen"
+            : "Negatieve signalen gevonden";
+          securityOutcomeDescription.textContent =
+            `${yes.length} Ja-antwoord(en) markeren aandachtspunten. Bespreek deze met je begeleider en de facultaire ondersteuning voor kennisveiligheid; een Ja is geen automatisch besluit. ` +
+            (unknown.length || securityUnanswered.length
+              ? "Controleer ook de Onbekende en onbeantwoorde punten voordat je conclusies trekt."
+              : "");
+        } else if (unknown.length || securityUnanswered.length) {
+          securityOutcome.dataset.tone = "attention";
+          securityOutcomeTitle.textContent = "Nog geen definitieve uitkomst";
+          securityOutcomeDescription.textContent =
+            `${unknown.length} punt(en) zijn Onbekend en ${securityUnanswered.length} hebben geen antwoord. Zoek deze eerst uit; behandel ze niet als Nee of als een positieve uitkomst.`;
+        } else {
+          securityOutcome.dataset.tone = "positive";
+          securityOutcomeTitle.textContent = "Positieve indicatie";
+          securityOutcomeDescription.textContent =
+            "Er zijn geen Ja-aandachtspunten gemarkeerd. Dit is geen formele goedkeuring en sluit risico's buiten deze vragen niet uit.";
+        }
+
+        if (red.length) {
+          quickscanOutcome.dataset.tone = "negative";
+          quickscanOutcomeTitle.textContent = "Negatieve uitkomst — hoog risico";
+          quickscanOutcomeDescription.textContent =
+            `De aangeleverde QuickScan-richtlijn koppelt één of meer Rood-antwoorden aan hoog risico. Bespreek de mogelijkheid van samenwerking met een directeur. ` +
+            (quickscanUnanswered.length
+              ? `Vul ook de ${quickscanUnanswered.length} onbeantwoorde ESG- en waardenpunten aan.`
+              : "Dit is een advies om op te schalen, geen automatisch besluit.");
+        } else if (amber.length) {
+          quickscanOutcome.dataset.tone = "attention";
+          quickscanOutcomeTitle.textContent = "Twijfel — nadere toelichting nodig";
+          quickscanOutcomeDescription.textContent =
+            `Zonder Rood koppelt de aangeleverde QuickScan-richtlijn één of meer Twijfel-antwoorden aan laag tot middelhoog risico. Bespreek dit met je leidinggevende. ` +
+            (quickscanUnanswered.length
+              ? `Vul ook de ${quickscanUnanswered.length} onbeantwoorde ESG- en waardenpunten aan.`
+              : "");
+        } else if (quickscanUnanswered.length) {
+          quickscanOutcome.dataset.tone = "attention";
+          quickscanOutcomeTitle.textContent = "Nog geen definitieve uitkomst";
+          quickscanOutcomeDescription.textContent =
+            `${quickscanUnanswered.length} ESG- en waardenpunt(en) hebben nog geen antwoord. Vul deze aan voordat je een positieve uitkomst overweegt.`;
+        } else if (green.length) {
+          quickscanOutcome.dataset.tone = "positive";
+          quickscanOutcomeTitle.textContent = "Positieve QuickScan-indicatie";
+          quickscanOutcomeDescription.textContent =
+            "Alle beoordeelbare criteria zijn Groen; de aangeleverde richtlijn beschrijft dit als nihil risico. N.v.t. is buiten beschouwing gelaten. Dit vervangt geen formele goedkeuring of vervolgproces.";
+        } else {
+          quickscanOutcome.dataset.tone = "pending";
+          quickscanOutcomeTitle.textContent = "Geen QuickScan-uitkomst";
+          quickscanOutcomeDescription.textContent =
+            "Alle criteria zijn N.v.t. Bespreek met je begeleider of deze QuickScan op jouw samenwerking van toepassing is.";
+        }
+
         resultDetails.replaceChildren();
         document.querySelectorAll(".section").forEach((section) => {
           const sectionChecks = [...section.querySelectorAll("[data-review]")];
           const sectionYes = yes.filter((item) => sectionChecks.includes(item.check));
           if (!sectionYes.length) return;
           const title = section.querySelector(".section-heading h2").textContent;
-          const ids = sectionYes.map((item) =>
-            item.check.closest(".question").querySelector(".question-id").textContent
-          );
+          const answerText = sectionYes.map((item) => {
+            const question = getQuestionInfo(item.check);
+            return `${question.id}: “${question.text}” — Antwoord: Ja`;
+          }).join("; ");
           const item = document.createElement("li");
           item.textContent =
-            `${sectionYes.length} van ${sectionChecks.length} aandachtspunten bij ${title} zijn Ja (${ids.join(", ")}).`;
+            `${sectionYes.length} van ${sectionChecks.length} aandachtspunten bij ${title} zijn Ja. ${answerText}.`;
           resultDetails.appendChild(item);
         });
 
@@ -1436,22 +1593,54 @@
           if (!groupAmber.length && !groupRed.length) continue;
           const parts = [];
           if (groupAmber.length) {
-            parts.push(`Twijfel: ${groupAmber.map((item) => item.check.id.replace("review-", "")).join(", ")}`);
+            parts.push(`Twijfel: ${groupAmber.map((item) => {
+              const question = getQuestionInfo(item.check);
+              return `${question.id} “${question.text}”`;
+            }).join("; ")}`);
           }
           if (groupRed.length) {
-            parts.push(`Rood: ${groupRed.map((item) => item.check.id.replace("review-", "")).join(", ")}`);
+            parts.push(`Rood: ${groupRed.map((item) => {
+              const question = getQuestionInfo(item.check);
+              return `${question.id} “${question.text}”`;
+            }).join("; ")}`);
           }
           const item = document.createElement("li");
           item.textContent = `${group.dataset.assessmentGroup}: ${parts.join("; ")}.`;
           resultDetails.appendChild(item);
         }
 
+        answerReviewList.replaceChildren();
+        answered.forEach((item) => {
+          const question = getQuestionInfo(item.check);
+          const note = document.querySelector(`[data-note="${item.check.id}"]`)?.value.trim();
+          const listItem = document.createElement("li");
+          listItem.className = "answer-review-item";
+
+          const heading = document.createElement("strong");
+          heading.textContent = `${question.id} — ${question.text}`;
+
+          const answer = document.createElement("span");
+          answer.className = "answer-review-answer";
+          answer.textContent = getAnswerLabel(item.answer);
+          heading.appendChild(answer);
+          listItem.appendChild(heading);
+
+          if (note) {
+            const noteParagraph = document.createElement("p");
+            noteParagraph.className = "answer-review-note";
+            noteParagraph.textContent = `Notitie: ${note}`;
+            listItem.appendChild(noteParagraph);
+          }
+          answerReviewList.appendChild(listItem);
+        });
+
         if (unknown.length) {
-          const ids = unknown.map((item) =>
-            item.check.closest(".question").querySelector(".question-id").textContent
-          );
+          const answerText = unknown.map((item) => {
+            const question = getQuestionInfo(item.check);
+            return `${question.id}: “${question.text}” — Antwoord: Onbekend`;
+          }).join("; ");
           const item = document.createElement("li");
-          item.textContent = `Nog uit te zoeken: ${ids.join(", ")} (Onbekend).`;
+          item.textContent = `Nog uit te zoeken: ${answerText}.`;
           resultDetails.appendChild(item);
         }
         if (securityUnanswered.length || quickscanUnanswered.length) {
@@ -1492,15 +1681,6 @@
         if (securityUnanswered.length || quickscanUnanswered.length) {
           advice.push("Kies voor de overige punten een antwoord om beide overzichten compleet te maken.");
         }
-        if (red.length) {
-          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten wijst één of meer Rood-antwoorden op hoog risico; bespreek de mogelijkheid van samenwerking met een directeur. Dit is geen automatische beslissing.");
-        } else if (amber.length) {
-          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten wijzen één of meer Twijfel-antwoorden zonder Rood op laag tot middelhoog risico; bespreek de uitkomst met je leidinggevende.");
-        } else if (!quickscanUnanswered.length && green.length) {
-          advice.push("Volgens de aangeleverde QuickScan-uitgangspunten betekenen uitsluitend Groene antwoorden op de beoordeelbare criteria een indicatie van nihil risico. Dit vervangt het vervolgproces of een formeel besluit niet.");
-        } else if (!quickscanUnanswered.length && !green.length) {
-          advice.push("Bespreek met je begeleider of de ESG- en waardencriteria van toepassing zijn; alleen N.v.t.-antwoorden geven geen QuickScan-uitkomst.");
-        }
         resultAdvice.textContent = advice.join(" ");
 
         const securityGuidance = {
@@ -1520,14 +1700,21 @@
         resultGuidance.replaceChildren();
         const guidanceItems = [];
         yes.forEach(({ check }) => {
-          if (securityGuidance[check.id]) guidanceItems.push(securityGuidance[check.id]);
+          if (securityGuidance[check.id]) {
+            const question = getQuestionInfo(check);
+            guidanceItems.push(
+              `${question.id} — “${question.text}” — Antwoord: Ja. ${securityGuidance[check.id]}`
+            );
+          }
         });
 
         if (unknown.length) {
-          const ids = unknown.map((item) => item.check.id.replace("review-", ""));
-          guidanceItems.push(
-            `Onbekend (${ids.join(", ")}) — verifieer dit met betrouwbare bronnen of vraag je begeleider of facultaire ondersteuning om hulp.`
-          );
+          unknown.forEach((item) => {
+            const question = getQuestionInfo(item.check);
+            guidanceItems.push(
+              `${question.id} — “${question.text}” — Antwoord: Onbekend. Verifieer dit met betrouwbare bronnen of vraag je begeleider of facultaire ondersteuning om hulp.`
+            );
+          });
         }
 
         const quickscanGuidance = {
@@ -1544,10 +1731,16 @@
           if (!groupAmber.length && !groupRed.length) return;
           const issues = [];
           if (groupAmber.length) {
-            issues.push(`Twijfel (${groupAmber.map((item) => item.check.id.replace("review-", "")).join(", ")})`);
+            issues.push(groupAmber.map((item) => {
+              const question = getQuestionInfo(item.check);
+              return `${question.id} “${question.text}” — Antwoord: Twijfel`;
+            }).join("; "));
           }
           if (groupRed.length) {
-            issues.push(`Rood (${groupRed.map((item) => item.check.id.replace("review-", "")).join(", ")})`);
+            issues.push(groupRed.map((item) => {
+              const question = getQuestionInfo(item.check);
+              return `${question.id} “${question.text}” — Antwoord: Rood`;
+            }).join("; "));
           }
           guidanceItems.push(
             `${group.dataset.assessmentGroup} — ${issues.join(" en ")}: ${quickscanGuidance[group.dataset.assessmentGroup]}`
