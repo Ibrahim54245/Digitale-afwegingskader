@@ -121,6 +121,16 @@
       }
       nav a:hover { border-color: var(--red); color: var(--ink); }
       nav a:active { transform: scale(.96); }
+      .theme-toggle {
+        flex: 0 0 auto;
+        padding: .5rem .7rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        font: 700 .78rem var(--sans);
+      }
+      .theme-toggle:hover { border-color: var(--red); }
 
       main { width: min(1120px, calc(100% - 3rem)); margin: auto; }
       .hero {
@@ -342,6 +352,7 @@
         margin-top: .65rem;
       }
       .visible-count { color: var(--muted); font-size: .72rem; }
+      .action-status { min-height: 1.2em; margin: .55rem 0 0; color: var(--muted); font-size: .75rem; }
       .question.is-active {
         border-color: var(--red);
         box-shadow: inset 5px 0 0 var(--red), 0 12px 32px rgba(29, 31, 34, .08);
@@ -400,6 +411,39 @@
         font-size: .84rem;
       }
       .student-guide-note p { margin: 0; }
+
+      .interactive-tools { margin: 0 0 4.5rem; }
+      .interactive-tools-heading { max-width: 760px; margin-bottom: 1.25rem; }
+      .interactive-tools-heading .eyebrow { margin-bottom: .35rem; }
+      .interactive-tools-heading p:last-child { margin: .5rem 0 0; color: var(--muted); }
+      .interactive-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .85rem;
+      }
+      .interactive-card {
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--red);
+        background: var(--surface);
+        box-shadow: 0 8px 20px rgba(32, 33, 36, .05);
+      }
+      .interactive-card h3 { margin: 0 0 .45rem; font-family: var(--serif); font-size: 1.2rem; }
+      .interactive-card > p { color: var(--muted); font-size: .84rem; }
+      .timer-display {
+        margin: .4rem 0 .8rem;
+        font-family: var(--serif);
+        font-size: 2.8rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .timer-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
+      .quiz-question { margin: .8rem 0; font-weight: 700; }
+      .quiz-options { display: grid; gap: .45rem; }
+      .quiz-option { text-align: left; }
+      .quiz-feedback { min-height: 3.2em; margin: .75rem 0 0; font-size: .82rem; }
+      .quiz-feedback[data-correct="true"] { color: #276b43; }
+      .quiz-feedback[data-correct="false"] { color: #8a4b00; }
 
       .glossary { margin: 0 0 4.5rem; }
       .glossary-heading { margin-bottom: 1.25rem; }
@@ -821,6 +865,7 @@
         .topbar-inner { width: min(100% - 2rem, 1000px); align-items: flex-start; flex-direction: column; gap: .15rem; padding: .65rem 0; }
         nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .15rem; }
         nav a { flex: 0 0 auto; padding-inline: .55rem; }
+        .theme-toggle { align-self: flex-end; margin-top: -.1rem; }
         main { width: min(100% - 2rem, 1000px); }
         .hero {
           grid-template-columns: 1fr;
@@ -843,6 +888,7 @@
         .hero-summary p { max-width: 250px; }
         .intro { grid-template-columns: 1fr; margin-bottom: 3rem; }
         .student-guide-grid { grid-template-columns: 1fr; }
+        .interactive-grid { grid-template-columns: 1fr; }
         .result-outcomes { grid-template-columns: 1fr; }
         .student-guide { margin-bottom: 3rem; }
         .glossary-grid { grid-template-columns: 1fr; }
@@ -866,6 +912,51 @@
         .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
 
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #181a1b;
+        --surface: #232627;
+        --ink: #f1f3f4;
+        --muted: #c1c5c8;
+        --soft: #343839;
+        --line: #45494b;
+      }
+      :root[data-theme="dark"] body,
+      :root[data-theme="dark"] .topbar { background: var(--paper); }
+      :root[data-theme="dark"] .topbar { background: rgba(35, 38, 39, .96); }
+      :root[data-theme="dark"] .hero { background: #101213; }
+      :root[data-theme="dark"] .section-heading { background: #101213; }
+      :root[data-theme="dark"] .question-prompt,
+      :root[data-theme="dark"] .review,
+      :root[data-theme="dark"] .result-outcome,
+      :root[data-theme="dark"] .assessment-result-advice,
+      :root[data-theme="dark"] .closing,
+      :root[data-theme="dark"] .student-guide-note { background: #2b2f30; }
+      :root[data-theme="dark"] .question-note,
+      :root[data-theme="dark"] .question-search,
+      :root[data-theme="dark"] .action-button,
+      :root[data-theme="dark"] .answer-button,
+      :root[data-theme="dark"] .answer-review-item,
+      :root[data-theme="dark"] .theme-toggle { background: #202324; color: var(--ink); }
+      :root[data-theme="dark"] .question-prompt { background: #2b2f30; }
+      :root[data-theme="dark"] .question.is-complete .question-prompt { background: #343839; }
+      :root[data-theme="dark"] .question-id,
+      :root[data-theme="dark"] .topic-status { background: #303435; color: var(--ink); }
+      :root[data-theme="dark"] .question.is-complete .question-id { background: #45494b; color: #fff; }
+      :root[data-theme="dark"] .answer-button.selected { background: #45494b; border-color: #737a7d; color: #fff; }
+      :root[data-theme="dark"] .topic-status[data-state="complete"] { background: #45494b; }
+      :root[data-theme="dark"] .topic-status[data-state="in-progress"] { background: #492832; color: #ffd7e0; }
+      :root[data-theme="dark"] .result-outcome[data-tone="positive"] { background: #1d3828; }
+      :root[data-theme="dark"] .result-outcome[data-tone="attention"] { background: #44351f; }
+      :root[data-theme="dark"] .result-outcome[data-tone="negative"] { background: #48252d; }
+      :root[data-theme="dark"] .answer-review-answer { background: #3c4143; }
+      :root[data-theme="dark"] .skip-link { background: #202324; color: var(--ink); }
+      :root[data-theme="dark"] .question-info.peach,
+      :root[data-theme="dark"] .question-info.teal { background: #2b2f30; }
+      :root[data-theme="dark"] .answer-review-item p,
+      :root[data-theme="dark"] .student-guide-card p,
+      :root[data-theme="dark"] .student-guide-card ul { color: var(--muted); }
+
       @media (max-width: 380px) {
         .topic-grid { grid-template-columns: 1fr; }
         .topic-card { min-height: 150px; }
@@ -883,6 +974,7 @@
 
       @media print {
         :root { background: white; scroll-behavior: auto; }
+        :root[data-theme="dark"] { color-scheme: light; }
         body { background: white; }
         .topbar, .progress-card, .review, .skip-link { display: none; }
         main { width: 100%; }
@@ -913,6 +1005,7 @@
           <a href="#overige-risicos">5 · Overige risico's</a>
           <a href="#maatschappelijke-verantwoordelijkheid">6 · ESG & waarden</a>
         </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">🌙 Donkere modus</button>
       </div>
     </header>
 
@@ -950,9 +1043,11 @@
           </div>
           <div class="action-row">
             <button class="action-button" id="next-question" type="button">Naar volgende punt</button>
+            <button class="action-button" id="export-progress" type="button">Bewaar mijn overzicht</button>
             <button class="action-button" id="print-page" type="button">Afdrukken</button>
             <button class="reset-button" id="reset-checklist" type="button">Alles wissen</button>
           </div>
+          <p class="action-status" id="export-status" role="status" aria-live="polite"></p>
         </aside>
       </section>
 
@@ -986,6 +1081,39 @@
         <aside class="student-guide-note">
           <p><strong>Let op met je notities.</strong> Je antwoorden en notities worden in deze browser bewaard en niet via deze pagina naar een centraal systeem verstuurd. Vul geen persoonsgegevens of vertrouwelijke projectinformatie in. Gebruik op een gedeelde computer na afloop <strong>Alles wissen</strong>.</p>
         </aside>
+      </section>
+
+      <section class="interactive-tools" aria-labelledby="interactive-tools-title">
+        <div class="interactive-tools-heading">
+          <p class="eyebrow">Even oefenen</p>
+          <h2 id="interactive-tools-title">Kleine tools, handig bij het invullen</h2>
+          <p>Oefen met een voorbeeldsituatie, neem een korte focuspauze of laat je verrassen door een aandachtspunt.</p>
+        </div>
+        <div class="interactive-grid">
+          <article class="interactive-card">
+            <h3>🎲 Verrassingsvraag</h3>
+            <p>Spring naar een willekeurig aandachtspunt om samen te bespreken.</p>
+            <button class="action-button" id="random-question" type="button">Kies een vraag</button>
+            <p class="action-status" id="random-question-status" role="status" aria-live="polite"></p>
+          </article>
+          <article class="interactive-card">
+            <h3>⏱️ Focusblok</h3>
+            <p>Neem vijf minuten om één thema rustig door te lopen.</p>
+            <div class="timer-display" id="timer-display" role="timer" aria-label="5 minuten 00 seconden">05:00</div>
+            <div class="timer-controls">
+              <button class="action-button" id="timer-start" type="button">Start</button>
+              <button class="action-button" id="timer-reset" type="button">Opnieuw</button>
+            </div>
+            <p class="action-status" id="timer-status" role="status" aria-live="polite">Klaar voor een focusblok.</p>
+          </article>
+          <article class="interactive-card" id="scenario-quiz">
+            <h3>🧩 Wat zou jij doen?</h3>
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+            <button class="action-button" id="quiz-next" type="button">Volgende situatie</button>
+          </article>
+        </div>
       </section>
 
       <section class="glossary" aria-labelledby="glossary-title">
@@ -1917,6 +2045,188 @@
       }
       window.addEventListener("scroll", updateReadingProgress, { passive: true });
       updateReadingProgress();
+
+      const themeToggle = document.querySelector("#theme-toggle");
+      function setTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        themeToggle.textContent = dark ? "☀️ Lichte modus" : "🌙 Donkere modus";
+      }
+      try {
+        setTheme(localStorage.getItem("kennisveiligheid-theme-v1") || "light");
+      } catch (error) {
+        console.warn("Themakeuze kon niet worden geladen.", error);
+        setTheme("light");
+      }
+      themeToggle.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(theme);
+        try {
+          localStorage.setItem("kennisveiligheid-theme-v1", theme);
+        } catch (error) {
+          console.warn("Themakeuze kon niet worden opgeslagen.", error);
+        }
+      });
+
+      document.querySelector("#random-question").addEventListener("click", () => {
+        const unanswered = checks.filter((check) => !check.checked);
+        const choices = unanswered.length ? unanswered : checks;
+        const check = choices[Math.floor(Math.random() * choices.length)];
+        const question = check.closest(".question");
+        questionSearch.value = "";
+        unreviewedOnly = false;
+        filterButton.setAttribute("aria-pressed", "false");
+        filterButton.textContent = "Toon alleen niet-besproken punten";
+        updateQuestionVisibility();
+        document.querySelectorAll(".question.is-active").forEach((item) => item.classList.remove("is-active"));
+        question.classList.add("is-active");
+        question.scrollIntoView({ behavior: "smooth", block: "center" });
+        const status = document.querySelector("#random-question-status");
+        status.textContent = `${question.querySelector(".question-id").textContent}: ${check.checked ? "al besproken — " : ""}${question.querySelector(".question-prompt p").textContent}`;
+      });
+
+      const timerDisplay = document.querySelector("#timer-display");
+      const timerStart = document.querySelector("#timer-start");
+      const timerStatus = document.querySelector("#timer-status");
+      let timerRemaining = 5 * 60;
+      let timerInterval = null;
+      function renderTimer() {
+        const minutes = Math.floor(timerRemaining / 60);
+        const seconds = timerRemaining % 60;
+        const display = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+        timerDisplay.textContent = display;
+        timerDisplay.setAttribute("aria-label", `${minutes} minuten ${seconds} seconden`);
+      }
+      timerStart.addEventListener("click", () => {
+        if (timerInterval) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+          timerStart.textContent = "Verder";
+          timerStatus.textContent = "Timer gepauzeerd.";
+          return;
+        }
+        if (timerRemaining === 0) timerRemaining = 5 * 60;
+        timerStart.textContent = "Pauze";
+        timerStatus.textContent = "Focus op één thema; je kunt altijd eerder stoppen.";
+        timerInterval = window.setInterval(() => {
+          timerRemaining -= 1;
+          renderTimer();
+          if (timerRemaining <= 0) {
+            window.clearInterval(timerInterval);
+            timerInterval = null;
+            timerStart.textContent = "Start opnieuw";
+            timerStatus.textContent = "Focusblok afgerond. Neem even pauze of bespreek wat je hebt genoteerd.";
+          }
+        }, 1000);
+      });
+      document.querySelector("#timer-reset").addEventListener("click", () => {
+        if (timerInterval) window.clearInterval(timerInterval);
+        timerInterval = null;
+        timerRemaining = 5 * 60;
+        renderTimer();
+        timerStart.textContent = "Start";
+        timerStatus.textContent = "Klaar voor een focusblok.";
+      });
+
+      const scenarios = [
+        {
+          question: "Een partner vraagt om onderzoeksbestanden te delen voordat afspraken zijn besproken. Wat is een verstandige volgende stap?",
+          options: [
+            "Deel alleen de bestanden die niet vertrouwelijk lijken.",
+            "Deel nog niets; bespreek eerst de inhoud, toegang en afspraken met je begeleider.",
+            "Stuur alles alvast en vraag later of dat mocht."
+          ],
+          answer: 1,
+          feedback: "Goed uitgangspunt: pauzeer het delen en bespreek welke kennis of data gedeeld wordt en welke afspraken of controles nodig zijn."
+        },
+        {
+          question: "Je vindt alleen informatie op de website van de organisatie; onafhankelijke contextinformatie ontbreekt. Wat doe je?",
+          options: [
+            "Noteer wat onbekend is en vraag hulp bij het controleren van betrouwbare bronnen.",
+            "Ga ervan uit dat alles in orde is zolang je niets verdachts ziet.",
+            "Sla de beoordeling over en vink Nee aan."
+          ],
+          answer: 0,
+          feedback: "Juist: onbekend is een open vraag, geen Nee. Noteer wat nog uitgezocht moet worden en bespreek dat met je begeleider."
+        },
+        {
+          question: "Een conceptcontract geeft de partner invloed op het moment of de inhoud van publicaties. Wat is verstandig?",
+          options: [
+            "Onderteken snel zodat het project kan starten.",
+            "Pas de publicatieparagraaf zelf aan zonder het te bespreken.",
+            "Bespreek de voorwaarden vóór ondertekening met je begeleider en de juiste ondersteuning."
+          ],
+          answer: 2,
+          feedback: "Goed gezien: bespreek invloed op onafhankelijk onderzoek en publicatie vooraf. Dit voorbeeld geeft geen formeel oordeel over het contract."
+        }
+      ];
+      const quizQuestion = document.querySelector("#quiz-question");
+      const quizOptions = document.querySelector("#quiz-options");
+      const quizFeedback = document.querySelector("#quiz-feedback");
+      let scenarioIndex = -1;
+      function showScenario() {
+        const nextIndex = scenarioIndex < 0
+          ? Math.floor(Math.random() * scenarios.length)
+          : (scenarioIndex + 1 + Math.floor(Math.random() * (scenarios.length - 1))) % scenarios.length;
+        scenarioIndex = nextIndex;
+        const scenario = scenarios[scenarioIndex];
+        quizQuestion.textContent = scenario.question;
+        quizOptions.replaceChildren();
+        quizFeedback.textContent = "";
+        delete quizFeedback.dataset.correct;
+        scenario.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "action-button quiz-option";
+          button.textContent = option;
+          button.addEventListener("click", () => {
+            quizOptions.querySelectorAll("button").forEach((item) => { item.disabled = true; });
+            const correct = index === scenario.answer;
+            quizFeedback.dataset.correct = String(correct);
+            quizFeedback.textContent = `${correct ? "✅ Goede keuze. " : "💡 Denk nog eens na. "}${scenario.feedback}`;
+          });
+          quizOptions.appendChild(button);
+        });
+      }
+      document.querySelector("#quiz-next").addEventListener("click", showScenario);
+      showScenario();
+
+      document.querySelector("#export-progress").addEventListener("click", () => {
+        const status = document.querySelector("#export-status");
+        const entries = checks.map((check) => {
+          const question = getQuestionInfo(check);
+          const answer = check.closest(".review").querySelector(".answer-button.selected")?.dataset.answer;
+          const note = document.querySelector(`[data-note="${check.id}"]`)?.value.trim();
+          return { ...question, answer, note };
+        }).filter((entry) => entry.answer || entry.note);
+        if (!entries.length) {
+          status.textContent = "Er zijn nog geen antwoorden of notities om te bewaren.";
+          return;
+        }
+        const lines = [
+          "Afwegingskader kennisveiligheid — lokaal bespreekoverzicht",
+          `Gemaakt op: ${new Date().toLocaleDateString("nl-NL")}`,
+          "Dit overzicht is geen formeel oordeel of goedkeuring.",
+          "",
+          ...entries.flatMap((entry) => [
+            `${entry.id} — ${entry.text}`,
+            `Antwoord: ${getAnswerLabel(entry.answer)}`,
+            ...(entry.note ? [`Notitie: ${entry.note}`] : []),
+            ""
+          ])
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `bespreekoverzicht-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = `${entries.length} ingevuld(e) punt(en) gedownload. Dit bestand staat alleen op jouw apparaat.`;
+      });
 
     </script>
   </body>
